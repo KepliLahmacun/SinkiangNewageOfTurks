@@ -997,3 +997,35 @@ country_event = {
 		army_experience = 30
 	}
 }
+
+# 93. Grand Turkic Joint Military Exercises
+country_event = {
+	id = sik_rework.93
+	title = sik_rework.93.t
+	desc = sik_rework.93.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	option = {
+		name = sik_rework.93.a
+		add_war_support = 0.05
+		add_political_power = 40
+	}
+}
+
+# 94. Baku-Trabzon Energy Corridor Summit
+country_event = {
+	id = sik_rework.94
+	title = sik_rework.94.t
+	desc = sik_rework.94.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	option = {
+		name = sik_rework.94.a
+		add_stability = 0.05
+		add_political_power = 60
+	}
+}

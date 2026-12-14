@@ -1,0 +1,267 @@
+focus_tree = {
+	id = KAZ_new_age_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 30
+			tag = KAZ
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 900 }
+
+	# === POLITICS: ALASH ORDA & STEPPE DESTINY (x = 2..6) ===
+	focus = {
+		id = KAZ_na_alash_orda_legacy
+		icon = GFX_focus_TUR_pivot_to_the_past
+		x = 4
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_ideas = KAZ_alash_orda_spirit
+			add_political_power = 120
+		}
+	}
+
+	focus = {
+		id = KAZ_na_join_turkestan_pact
+		icon = GFX_focus_TUR_turanist_ambition
+		prerequisite = { focus = KAZ_na_alash_orda_legacy }
+		mutually_exclusive = { focus = KAZ_na_kazakh_republic focus = KAZ_na_steppe_khanate }
+		x = 2
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = SIK
+					SIK = { is_faction_leader = yes }
+					NOT = { has_war_with = SIK }
+				}
+				SIK = { add_to_faction = ROOT }
+			}
+			add_war_support = 0.10
+		}
+	}
+
+	focus = {
+		id = KAZ_na_kazakh_republic
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = KAZ_na_alash_orda_legacy }
+		mutually_exclusive = { focus = KAZ_na_join_turkestan_pact focus = KAZ_na_steppe_khanate }
+		x = 4
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			add_popularity = { ideology = democratic popularity = 0.40 }
+			add_stability = 0.10
+		}
+	}
+
+	focus = {
+		id = KAZ_na_steppe_khanate
+		icon = GFX_focus_generic_monarchy_2
+		prerequisite = { focus = KAZ_na_alash_orda_legacy }
+		mutually_exclusive = { focus = KAZ_na_join_turkestan_pact focus = KAZ_na_kazakh_republic }
+		x = 6
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			add_popularity = { ideology = neutrality popularity = 0.45 }
+			add_war_support = 0.12
+		}
+	}
+
+	focus = {
+		id = KAZ_na_steppe_constitution
+		icon = GFX_focus_generic_diplomatic_treaty
+		prerequisite = { focus = KAZ_na_join_turkestan_pact focus = KAZ_na_kazakh_republic focus = KAZ_na_steppe_khanate }
+		x = 4
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_stability = 0.10
+			add_political_power = 120
+		}
+	}
+
+	focus = {
+		id = KAZ_na_guardians_of_the_steppe
+		icon = GFX_focus_TUR_misak_i_milli
+		prerequisite = { focus = KAZ_na_steppe_constitution }
+		x = 4
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_manpower = 80000
+			army_experience = 40
+		}
+	}
+
+	# === ECONOMY: STEPPE INDUSTRY & CASPIAN WEALTH (x = 10..14) ===
+	focus = {
+		id = KAZ_na_almaty_industrial_plan
+		icon = GFX_focus_generic_modernize_industry
+		x = 12
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			586 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = KAZ_na_karaganda_steel
+		icon = GFX_focus_generic_steel
+		prerequisite = { focus = KAZ_na_almaty_industrial_plan }
+		x = 10
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_resource = { type = steel amount = 14 state = 590 }
+			590 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = KAZ_na_atyrau_caspian_oil
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = KAZ_na_almaty_industrial_plan }
+		x = 12
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_resource = { type = oil amount = 16 state = 406 }
+			406 = {
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = KAZ_na_turksib_modernization
+		icon = GFX_focus_generic_railroad
+		prerequisite = { focus = KAZ_na_almaty_industrial_plan }
+		x = 14
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			586 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			589 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = KAZ_na_almaty_academy
+		icon = GFX_focus_generic_university_2
+		prerequisite = { focus = KAZ_na_karaganda_steel focus = KAZ_na_atyrau_caspian_oil focus = KAZ_na_turksib_modernization }
+		x = 12
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_research_slot = 1
+			add_stability = 0.05
+		}
+	}
+
+	# === MILITARY: KAZAKH STEPPE ARMED FORCES (x = 18..22) ===
+	focus = {
+		id = KAZ_na_steppe_cavalry_corps
+		icon = GFX_goal_generic_cavalry
+		x = 20
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 35
+			add_doctrine_cost_reduction = {
+				name = KAZ_na_steppe_cavalry_corps
+				cost_reduction = 0.5
+				uses = 2
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = KAZ_na_steppe_armor
+		icon = GFX_focus_generic_tank_production
+		prerequisite = { focus = KAZ_na_steppe_cavalry_corps }
+		x = 18
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = KAZ_na_steppe_armor
+				bonus = 1.0
+				uses = 2
+				category = armor
+			}
+		}
+	}
+
+	focus = {
+		id = KAZ_na_almaty_airbase
+		icon = GFX_focus_generic_aircraft_production
+		prerequisite = { focus = KAZ_na_steppe_cavalry_corps }
+		x = 22
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			air_experience = 30
+			586 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = KAZ_na_modern_kazakh_army
+		icon = GFX_focus_generic_military_academy
+		prerequisite = { focus = KAZ_na_steppe_armor focus = KAZ_na_almaty_airbase }
+		x = 20
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_manpower = 50000
+			army_experience = 40
+		}
+	}
+}

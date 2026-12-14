@@ -722,3 +722,132 @@ SIK_achievements_category = {
 		ai_will_do = { base = 100 }
 	}
 }
+
+SIK_caspian_energy_category = {
+	SIK_build_baku_trabzon_pipeline = {
+		icon = GFX_decision_oil
+		cost = 50
+		days_remove = 75
+		fire_only_once = yes
+		available = {
+			OR = {
+				controls_state = 229
+				AZR = { is_in_faction_with = ROOT }
+			}
+		}
+		modifier = {
+			civilian_factory_use = 2
+		}
+		remove_effect = {
+			add_ideas = SIK_baku_trabzon_pipeline_idea
+			add_resource = { type = oil amount = 16 state = 229 }
+			if = {
+				limit = { country_exists = TUR NOT = { has_war_with = TUR } }
+				TUR = {
+					add_opinion_modifier = { target = ROOT modifier = large_increase }
+					add_ideas = SIK_baku_trabzon_pipeline_idea
+				}
+			}
+			country_event = { id = sik_rework.94 days = 1 }
+		}
+		ai_will_do = { base = 25 }
+	}
+
+	SIK_caspian_offshore_rigs = {
+		icon = GFX_decision_oil
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+		available = {
+			OR = {
+				controls_state = 584
+				controls_state = 229
+			}
+		}
+		modifier = {
+			civilian_factory_use = 2
+		}
+		remove_effect = {
+			if = {
+				limit = { controls_state = 584 }
+				add_resource = { type = oil amount = 14 state = 584 }
+				584 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 229 }
+				add_resource = { type = oil amount = 14 state = 229 }
+			}
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	SIK_trans_caspian_ferry_line = {
+		icon = GFX_decision_generic_construction
+		cost = 45
+		days_remove = 60
+		fire_only_once = yes
+		available = {
+			controls_state = 584
+			OR = {
+				controls_state = 229
+				AZR = { is_in_faction_with = ROOT }
+			}
+		}
+		remove_effect = {
+			584 = {
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			add_political_power = 60
+		}
+		ai_will_do = { base = 15 }
+	}
+
+	SIK_decision_turkic_joint_military_exercises = {
+		icon = GFX_decision_generic_military
+		cost = 40
+		days_remove = 45
+		days_re_enable = 180
+		available = {
+			is_faction_leader = yes
+			num_faction_members > 1
+		}
+		remove_effect = {
+			add_ideas = SIK_turkic_joint_command_idea
+			army_experience = 35
+			every_allied_country = {
+				army_experience = 35
+			}
+			country_event = { id = sik_rework.93 days = 1 }
+		}
+		ai_will_do = { base = 15 }
+	}
+
+	SIK_decision_turkic_federal_investment_fund = {
+		icon = GFX_decision_generic_construction
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+		available = {
+			is_faction_leader = yes
+			num_faction_members > 1
+		}
+		remove_effect = {
+			every_allied_country = {
+				random_owned_controlled_state = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+		ai_will_do = { base = 15 }
+	}
+}

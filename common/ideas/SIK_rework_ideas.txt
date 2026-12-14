@@ -467,5 +467,51 @@ ideas = {
 				army_morale_factor = 0.10
 			}
 		}
+
+		SIK_baku_trabzon_pipeline_idea = {
+			allowed = { always = no }
+			picture = generic_foreign_capital
+			removal_cost = -1
+			modifier = {
+				fuel_gain_factor = 0.25
+				max_fuel_factor = 0.20
+				consumer_goods_factor = -0.05
+				production_speed_infrastructure_factor = 0.15
+			}
+		}
+
+		SIK_turkic_joint_command_idea = {
+			allowed = { always = no }
+			picture = generic_army_war_college
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.08
+				planning_speed = 0.15
+				experience_gain_army = 0.06
+			}
+		}
+
+		KAZ_alash_orda_spirit = {
+			allowed = { always = no }
+			picture = generic_morale_bonus
+			removal_cost = -1
+			modifier = {
+				cavalry_attack_factor = 0.12
+				army_core_defence_factor = 0.10
+				stability_factor = 0.08
+				conscription = 0.015
+			}
+		}
+
+		AZR_baku_oil_giant_spirit = {
+			allowed = { always = no }
+			picture = generic_production_bonus
+			removal_cost = -1
+			modifier = {
+				fuel_gain_factor = 0.30
+				local_resources_factor = 0.20
+				industrial_capacity_factory = 0.10
+			}
+		}
 	}
 }

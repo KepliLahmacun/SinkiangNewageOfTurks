@@ -1,0 +1,267 @@
+focus_tree = {
+	id = AZR_new_age_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 30
+			tag = AZR
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 900 }
+
+	# === POLITICS: PEARL OF THE CASPIAN (x = 2..6) ===
+	focus = {
+		id = AZR_na_freedom_of_baku
+		icon = GFX_focus_TUR_misak_i_milli
+		x = 4
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_political_power = 120
+			add_stability = 0.08
+		}
+	}
+
+	focus = {
+		id = AZR_na_join_turkestan_turan
+		icon = GFX_focus_TUR_turanist_ambition
+		prerequisite = { focus = AZR_na_freedom_of_baku }
+		mutually_exclusive = { focus = AZR_na_one_nation_two_states focus = AZR_na_caucasian_republic }
+		x = 2
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = SIK
+					SIK = { is_faction_leader = yes }
+					NOT = { has_war_with = SIK }
+				}
+				SIK = { add_to_faction = ROOT }
+			}
+			add_war_support = 0.10
+		}
+	}
+
+	focus = {
+		id = AZR_na_one_nation_two_states
+		icon = GFX_focus_TUR_reconfigure_turkish_foreign_policy
+		prerequisite = { focus = AZR_na_freedom_of_baku }
+		mutually_exclusive = { focus = AZR_na_join_turkestan_turan focus = AZR_na_caucasian_republic }
+		x = 4
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			TUR = { add_opinion_modifier = { target = ROOT modifier = large_increase } }
+			if = {
+				limit = { TUR = { is_faction_leader = yes } NOT = { has_war_with = TUR } }
+				TUR = { add_to_faction = ROOT }
+			}
+			add_stability = 0.10
+		}
+	}
+
+	focus = {
+		id = AZR_na_caucasian_republic
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = AZR_na_freedom_of_baku }
+		mutually_exclusive = { focus = AZR_na_join_turkestan_turan focus = AZR_na_one_nation_two_states }
+		x = 6
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			add_popularity = { ideology = democratic popularity = 0.40 }
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = AZR_na_musavat_parliament
+		icon = GFX_focus_generic_diplomatic_treaty
+		prerequisite = { focus = AZR_na_join_turkestan_turan focus = AZR_na_one_nation_two_states focus = AZR_na_caucasian_republic }
+		x = 4
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_stability = 0.10
+			add_political_power = 120
+		}
+	}
+
+	focus = {
+		id = AZR_na_shield_of_caucasus
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = AZR_na_musavat_parliament }
+		x = 4
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_manpower = 60000
+			army_experience = 40
+		}
+	}
+
+	# === ECONOMY: BAKU OIL & TRANS-ANATOLIAN ENERGY (x = 10..14) ===
+	focus = {
+		id = AZR_na_baku_oil_complex
+		icon = GFX_goal_generic_oil_refinery
+		x = 12
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_ideas = AZR_baku_oil_giant_spirit
+			add_resource = { type = oil amount = 18 state = 229 }
+		}
+	}
+
+	focus = {
+		id = AZR_na_caspian_offshore_drilling
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = AZR_na_baku_oil_complex }
+		x = 10
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_resource = { type = oil amount = 16 state = 229 }
+			229 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_na_baku_trabzon_pipeline
+		icon = GFX_focus_generic_railroad
+		prerequisite = { focus = AZR_na_baku_oil_complex }
+		x = 12
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_ideas = SIK_baku_trabzon_pipeline_idea
+			229 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = AZR_na_ganja_arms_works
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = AZR_na_baku_oil_complex }
+		x = 14
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			229 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_na_baku_academy_of_sciences
+		icon = GFX_focus_generic_university_3
+		prerequisite = { focus = AZR_na_caspian_offshore_drilling focus = AZR_na_baku_trabzon_pipeline focus = AZR_na_ganja_arms_works }
+		x = 12
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_research_slot = 1
+			add_stability = 0.05
+		}
+	}
+
+	# === MILITARY & CASPIAN FLOTILLA (x = 18..22) ===
+	focus = {
+		id = AZR_na_caucasian_islamic_army
+		icon = GFX_focus_generic_combined_arms
+		x = 20
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 35
+			add_doctrine_cost_reduction = {
+				name = AZR_na_caucasian_islamic_army
+				cost_reduction = 0.5
+				uses = 2
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_na_caspian_flotilla
+		icon = GFX_focus_TUR_the_montreux_convention
+		prerequisite = { focus = AZR_na_caucasian_islamic_army }
+		x = 18
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			navy_experience = 40
+			229 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_na_baku_air_defense
+		icon = GFX_focus_generic_aircraft_production
+		prerequisite = { focus = AZR_na_caucasian_islamic_army }
+		x = 22
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 35
+			229 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = AZR_na_modern_azerbaijani_corps
+		icon = GFX_focus_generic_military_academy
+		prerequisite = { focus = AZR_na_caspian_flotilla focus = AZR_na_baku_air_defense }
+		x = 20
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_manpower = 50000
+			army_experience = 40
+		}
+	}
+}
