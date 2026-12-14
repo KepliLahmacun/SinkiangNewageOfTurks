@@ -1,0 +1,35 @@
+state = {
+	id = 619
+	name = "STATE_619" # Yarkand & Kashgar
+	manpower = 1520700
+	state_category = rural
+
+	resources = {
+		aluminium = 4
+		chromium = 4
+		steel = 2
+	}
+
+	history = {
+		owner = SIK
+		add_core_of = SIK
+		add_core_of = CHI
+		add_core_of = PRC
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 2
+		}
+		victory_points = {
+			2015 6 # Kashgar
+		}
+		victory_points = {
+			5087 2 # Yarkand
+		}
+	}
+
+	provinces = {
+		1766 2015 4828 5087 7949 12119
+	}
+
+	local_supplies = 2.0
+}

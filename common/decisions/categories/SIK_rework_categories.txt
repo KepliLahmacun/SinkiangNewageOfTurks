@@ -1,0 +1,72 @@
+SIK_bop_category = {
+	icon = GFX_decision_category_power_struggle
+	allowed = {
+		original_tag = SIK
+	}
+	visible = {
+		has_any_power_balance = yes
+	}
+	priority = 110
+}
+
+SIK_turkestan_formables_category = {
+	icon = GFX_decision_category_generic_formable_nations
+	allowed = {
+		original_tag = SIK
+	}
+	visible = {
+		always = yes
+	}
+	priority = 100
+}
+
+SIK_central_asian_uprising_category = {
+	icon = GFX_decision_category_border_war
+	allowed = {
+		original_tag = SIK
+	}
+	visible = {
+		OR = {
+			has_country_flag = SIK_turkic_path
+			has_country_flag = SIK_islamic_path
+		}
+	}
+	priority = 95
+}
+
+SIK_silk_road_projects_category = {
+	icon = GFX_decision_category_generic_prospect_for_resources
+	allowed = {
+		original_tag = SIK
+	}
+	visible = {
+		has_completed_focus = SIK_silk_road_reconstruction
+	}
+	priority = 90
+}
+
+SIK_turan_diplomacy_decisions_category = {
+	icon = GFX_decision_category_generic_political_actions
+	allowed = {
+		original_tag = SIK
+	}
+	visible = {
+		OR = {
+			has_country_flag = SIK_turkic_path
+			has_country_flag = SIK_islamic_path
+			has_country_flag = SIK_formed_greater_turkestan
+		}
+	}
+	priority = 92
+}
+
+SIK_achievements_category = {
+	icon = GFX_decision_category_generic_monarchism
+	allowed = {
+		original_tag = SIK
+	}
+	visible = {
+		always = yes
+	}
+	priority = 50
+}

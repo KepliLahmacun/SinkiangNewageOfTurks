@@ -1,0 +1,10 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_bop_SIK_sheng_side"
+		texturefile = "gfx/interface/bop/bop_SIK_sheng_side.dds"
+	}
+	spriteType = {
+		name = "GFX_bop_SIK_turkic_side"
+		texturefile = "gfx/interface/bop/bop_SIK_turkic_side.dds"
+	}
+}

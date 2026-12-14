@@ -1,0 +1,97 @@
+SIK_new_age_historical_plan = {
+	name = "Sinkiang Historical Plan (Sheng Shicai)"
+	desc = "Historical Soviet-aligned Sinkiang path under Sheng Shicai."
+
+	allowed = {
+		original_tag = SIK
+	}
+	enable = {
+		OR = {
+			has_game_rule = { rule = SIK_ai_behavior option = SIK_SOVIET_SHENG }
+			AND = {
+				is_historical_focus_on = yes
+				has_game_rule = { rule = SIK_ai_behavior option = DEFAULT }
+			}
+		}
+	}
+
+	ai_national_focuses = {
+		SIK_crossroads_of_inner_asia
+		SIK_silk_road_reconstruction
+		SIK_consolidate_urumqi_rule
+		SIK_deepen_six_great_policies
+		SIK_urumqi_industrial_core
+		SIK_xinjiangneft_expansion
+		SIK_nkvd_border_directorate
+		SIK_reform_the_juntuan
+		SIK_join_the_comintern
+		SIK_modern_combined_arms_path
+		SIK_soviet_tank_brigades
+	}
+
+	weight = {
+		factor = 1.0
+	}
+}
+
+SIK_new_age_turkic_plan = {
+	name = "Sinkiang Alternate Plan (East Turkestan & Turan)"
+	desc = "Alternate history path awakening East Turkestan and Greater Turkestan."
+
+	allowed = {
+		original_tag = SIK
+	}
+	enable = {
+		OR = {
+			has_game_rule = { rule = SIK_ai_behavior option = SIK_TURKIC_TURAN }
+			AND = {
+				is_historical_focus_on = no
+				has_game_rule = { rule = SIK_ai_behavior option = DEFAULT }
+			}
+		}
+	}
+
+	ai_national_focuses = {
+		SIK_crossroads_of_inner_asia
+		SIK_awaken_east_turkestan
+		SIK_bugra_panturkic_banner
+		SIK_altay_cavalry_hosts
+		SIK_osman_batur_supreme_marshal
+		SIK_grey_wolf_youth_corps
+		SIK_unify_tarim_and_khotan
+		SIK_ankara_turan_brotherhood
+		SIK_greater_turkestan_ambition
+		SIK_march_of_turan
+	}
+
+	weight = {
+		factor = 1.0
+	}
+}
+
+SIK_new_age_democratic_plan = {
+	name = "Sinkiang Democratic Plan (Isa Yusuf Alptekin)"
+	desc = "Democratic Jadidist East Turkestan Republic path."
+
+	allowed = {
+		original_tag = SIK
+	}
+	enable = {
+		has_game_rule = { rule = SIK_ai_behavior option = SIK_TURKIC_DEMOCRATIC }
+	}
+
+	ai_national_focuses = {
+		SIK_crossroads_of_inner_asia
+		SIK_awaken_east_turkestan
+		SIK_isa_yusuf_republic
+		SIK_constitutional_assembly
+		SIK_jadidist_universities
+		SIK_silk_road_diplomacy
+		SIK_ankara_military_mission
+		SIK_turkic_commonwealth_charter
+	}
+
+	weight = {
+		factor = 1.0
+	}
+}

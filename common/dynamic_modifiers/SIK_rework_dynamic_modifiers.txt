@@ -1,0 +1,38 @@
+SIK_state_silk_road_hub = {
+	icon = GFX_modifiers_generic_construction
+	enable = { always = yes }
+	local_building_slots_factor = 0.20
+	state_production_speed_buildings_factor = 0.15
+	local_supplies = 0.15
+}
+
+SIK_state_altay_mines = {
+	icon = GFX_modifiers_generic_resources
+	enable = { always = yes }
+	local_resources = 0.25
+	state_production_speed_infrastructure_factor = 0.15
+}
+
+SIK_state_turkic_awakening = {
+	icon = GFX_modifiers_generic_manpower
+	enable = { always = yes }
+	recruitable_population_factor = 0.25
+	army_core_defence_factor = 0.10
+}
+
+SIK_state_samarkand_renaissance = {
+	icon = GFX_modifiers_generic_research
+	enable = { always = yes }
+	local_building_slots_factor = 0.25
+	state_production_speed_buildings_factor = 0.20
+	recruitable_population_factor = 0.15
+}
+
+SIK_state_turan_capital = {
+	icon = GFX_modifiers_generic_construction
+	enable = { always = yes }
+	local_building_slots_factor = 0.30
+	state_production_speed_buildings_factor = 0.25
+	local_supplies = 0.25
+	army_core_defence_factor = 0.15
+}

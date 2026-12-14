@@ -1,0 +1,70 @@
+SIK_TURK_INF_01 = {
+	name = "Doğu Türkistan Piyade Tümeni"
+
+	for_countries = { SIK }
+
+	can_use = {
+		OR = {
+			has_country_flag = SIK_turkic_path
+			has_country_flag = SIK_islamic_path
+		}
+	}
+
+	division_types = { "infantry" }
+
+	fallback_name = "%d. Türkistan Piyade Tümeni"
+
+	ordered = {
+		1 = { "1. Kaşgar Piyade Tümeni" }
+		2 = { "2. Urumçi Piyade Tümeni" }
+		3 = { "3. Kumul Muhafız Tümeni" }
+		4 = { "4. İli Vadisi Tümeni" }
+		5 = { "5. Hotan Piyade Tümeni" }
+		6 = { "6. Aksu Sınır Tümeni" }
+		7 = { "7. Turfan Vaha Tümeni" }
+		8 = { "8. Yarkent Piyade Tümeni" }
+		9 = { "9. Semerkant Kurtuluş Tümeni" }
+		10 = { "10. Taşkent Piyade Tümeni" }
+	}
+}
+
+SIK_TURK_CAV_01 = {
+	name = "Altay Bozkır Süvarileri"
+
+	for_countries = { SIK }
+
+	can_use = { always = yes }
+
+	division_types = { "cavalry" }
+
+	fallback_name = "%d. Altay Süvari Tümeni"
+
+	ordered = {
+		1 = { "1. Altay Bozkurt Süvarisi" }
+		2 = { "2. Osman Batur Akıncı Alayı" }
+		3 = { "3. Kumul Kaplanı Süvarileri" }
+		4 = { "4. Cungarya Bozkır Süvarisi" }
+		5 = { "5. Tarım Çöl Akıncıları" }
+		6 = { "6. Yedisu Kazak Süvarileri" }
+		7 = { "7. Fergana Süvari Tümeni" }
+	}
+}
+
+SIK_TURK_MTN_01 = {
+	name = "Tanrı Dağları Dağcı Tugayı"
+
+	for_countries = { SIK }
+
+	can_use = { always = yes }
+
+	division_types = { "mountaineers" }
+
+	fallback_name = "%d. Tanrı Dağları Dağcı Tümeni"
+
+	ordered = {
+		1 = { "1. Tanrı Dağları Dağcı Tümeni" }
+		2 = { "2. Pamir Kartalları" }
+		3 = { "3. Kunlun Geçit Tugayı" }
+		4 = { "4. Altay Zirve Kolordusu" }
+	}
+}

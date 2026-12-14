@@ -1,0 +1,46 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_portrait_SIK_isa_yusuf_alptekin"
+		texturefile = "gfx/leaders/SIK/portrait_SIK_isa_yusuf_alptekin.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_SIK_mehmet_emin_bugra"
+		texturefile = "gfx/leaders/SIK/portrait_SIK_mehmet_emin_bugra.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_SIK_osman_batur"
+		texturefile = "gfx/leaders/SIK/portrait_SIK_osman_batur.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_SIK_yol_bars"
+		texturefile = "gfx/leaders/SIK/portrait_SIK_yol_bars.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_SIK_hoca_niyaz_haci"
+		texturefile = "gfx/leaders/SIK/portrait_SIK_hoca_niyaz_haci.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_SIK_sabit_damolla"
+		texturefile = "gfx/leaders/SIK/portrait_SIK_sabit_damolla.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_SIK_alihan_tore"
+		texturefile = "gfx/leaders/SIK/portrait_SIK_alihan_tore.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_SIK_mahmut_muhiti"
+		texturefile = "gfx/leaders/SIK/portrait_SIK_mahmut_muhiti.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_SIK_abdulkerim_abbasov"
+		texturefile = "gfx/leaders/SIK/portrait_SIK_abdulkerim_abbasov.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_SIK_delilhan_sugurbayev"
+		texturefile = "gfx/leaders/SIK/portrait_SIK_delilhan_sugurbayev.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_SIK_velibeg_yadigar"
+		texturefile = "gfx/leaders/SIK/portrait_SIK_velibeg_yadigar.dds"
+	}
+}

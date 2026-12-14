@@ -1,0 +1,39 @@
+on_actions = {
+	on_declare_war = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						AND = { ROOT = { original_tag = SIK } FROM = { original_tag = SOV } }
+						AND = { ROOT = { original_tag = SOV } FROM = { original_tag = SIK } }
+					}
+					SIK = {
+						OR = {
+							has_country_flag = SIK_turkic_path
+							has_country_flag = SIK_islamic_path
+						}
+						NOT = { has_country_flag = SIK_central_asia_uprising_fired }
+					}
+				}
+				SIK = {
+					set_country_flag = SIK_central_asia_uprising_fired
+					country_event = { id = sik_rework.34 days = 5 }
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						AND = { ROOT = { original_tag = JAP } FROM = { original_tag = CHI } }
+						AND = { ROOT = { original_tag = CHI } FROM = { original_tag = JAP } }
+					}
+					country_exists = SIK
+					SIK = { NOT = { has_country_flag = SIK_sino_japanese_event_fired } }
+				}
+				SIK = {
+					set_country_flag = SIK_sino_japanese_event_fired
+					country_event = { id = sik_rework.32 days = 10 }
+				}
+			}
+		}
+	}
+}

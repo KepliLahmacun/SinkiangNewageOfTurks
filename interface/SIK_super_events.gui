@@ -1,0 +1,52 @@
+guiTypes = {
+	containerWindowType = {
+		name = "SIK_super_event_window"
+		size = { width = 560 height = 470 }
+		position = { x = 0 y = 0 }
+		orientation = center
+		origo = center
+		moveable = yes
+		click_to_front = yes
+
+		background = {
+			name = "SIK_se_bg"
+			quadTextureSprite = "GFX_tiled_window_thin_border2"
+		}
+
+		instantTextBoxType = {
+			name = "SIK_se_title"
+			position = { x = 20 y = 18 }
+			font = "hoi_24header"
+			text = "[SIK_GetSuperEventTitle]"
+			maxWidth = 520
+			maxHeight = 36
+			format = center
+		}
+
+		iconType = {
+			name = "SIK_se_image"
+			position = { x = 51 y = 60 }
+			spriteType = "GFX_SIK_se_greater_turkestan"
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "SIK_se_quote"
+			position = { x = 35 y = 394 }
+			font = "hoi_16mbs"
+			text = "[SIK_GetSuperEventQuote]"
+			maxWidth = 490
+			maxHeight = 44
+			format = center
+		}
+
+		buttonType = {
+			name = "SIK_se_close_button"
+			position = { x = 155 y = 434 }
+			quadTextureSprite = "GFX_button_221x34"
+			buttonText = "[SIK_GetSuperEventButton]"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_ok
+		}
+	}
+}

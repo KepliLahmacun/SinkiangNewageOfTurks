@@ -1,0 +1,91 @@
+defined_text = {
+	name = SIK_GetSuperEventTitle
+	text = {
+		trigger = { check_variable = { global.SIK_active_super_event_id = 1 } }
+		localization_key = SIK_se_1_title
+	}
+	text = {
+		trigger = { check_variable = { global.SIK_active_super_event_id = 2 } }
+		localization_key = SIK_se_2_title
+	}
+	text = {
+		trigger = { check_variable = { global.SIK_active_super_event_id = 3 } }
+		localization_key = SIK_se_3_title
+	}
+	text = {
+		trigger = { check_variable = { global.SIK_active_super_event_id = 4 } }
+		localization_key = SIK_se_4_title
+	}
+	text = {
+		localization_key = SIK_se_1_title
+	}
+}
+
+defined_text = {
+	name = SIK_GetSuperEventQuote
+	text = {
+		trigger = { check_variable = { global.SIK_active_super_event_id = 1 } }
+		localization_key = SIK_se_1_quote
+	}
+	text = {
+		trigger = { check_variable = { global.SIK_active_super_event_id = 2 } }
+		localization_key = SIK_se_2_quote
+	}
+	text = {
+		trigger = { check_variable = { global.SIK_active_super_event_id = 3 } }
+		localization_key = SIK_se_3_quote
+	}
+	text = {
+		trigger = { check_variable = { global.SIK_active_super_event_id = 4 } }
+		localization_key = SIK_se_4_quote
+	}
+	text = {
+		localization_key = SIK_se_1_quote
+	}
+}
+
+defined_text = {
+	name = SIK_GetSuperEventButton
+	text = {
+		trigger = { check_variable = { global.SIK_active_super_event_id = 1 } }
+		localization_key = SIK_se_1_button
+	}
+	text = {
+		trigger = { check_variable = { global.SIK_active_super_event_id = 2 } }
+		localization_key = SIK_se_2_button
+	}
+	text = {
+		trigger = { check_variable = { global.SIK_active_super_event_id = 3 } }
+		localization_key = SIK_se_3_button
+	}
+	text = {
+		trigger = { check_variable = { global.SIK_active_super_event_id = 4 } }
+		localization_key = SIK_se_4_button
+	}
+	text = {
+		localization_key = SIK_se_1_button
+	}
+}
+
+defined_text = {
+	name = SIK_GetSuperEventImage
+	text = {
+		trigger = { check_variable = { global.SIK_active_super_event_id = 1 } }
+		localization_key = "GFX_SIK_se_greater_turkestan"
+	}
+	text = {
+		trigger = { check_variable = { global.SIK_active_super_event_id = 2 } }
+		localization_key = "GFX_SIK_se_grand_turan"
+	}
+	text = {
+		trigger = { check_variable = { global.SIK_active_super_event_id = 3 } }
+		localization_key = "GFX_SIK_se_east_turkestan_dawn"
+	}
+	text = {
+		trigger = { check_variable = { global.SIK_active_super_event_id = 4 } }
+		localization_key = "GFX_SIK_se_steppe_war"
+	}
+	text = {
+		localization_key = "GFX_SIK_se_greater_turkestan"
+	}
+}

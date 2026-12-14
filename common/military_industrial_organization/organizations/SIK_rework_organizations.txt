@@ -1,0 +1,39 @@
+SIK_urumqi_arsenal_org = {
+	include = generic_infantry_equipment_organization
+	icon = GFX_idea_generic_infantry_equipment_manufacturer_2
+	allowed = {
+		original_tag = SIK
+	}
+}
+
+SIK_karamay_steppe_motors_org = {
+	include = generic_motorized_mechanized_organization
+	icon = GFX_idea_generic_motorized_equipment_manufacturer_3
+	allowed = {
+		original_tag = SIK
+	}
+}
+
+SIK_kashgar_artillery_works_org = {
+	include = generic_artillery_organization
+	icon = GFX_idea_generic_artillery_manufacturer_2
+	allowed = {
+		original_tag = SIK
+	}
+}
+
+SIK_altay_armored_workshops_org = {
+	include = generic_mobile_tank_organization
+	icon = GFX_idea_generic_tank_manufacturer_2
+	allowed = {
+		original_tag = SIK
+	}
+}
+
+SIK_tianshan_aviation_bureau_org = {
+	include = generic_light_aircraft_organization
+	icon = GFX_idea_generic_air_manufacturer_2
+	allowed = {
+		original_tag = SIK
+	}
+}

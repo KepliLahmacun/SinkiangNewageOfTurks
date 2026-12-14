@@ -1,0 +1,18 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_SIK_se_greater_turkestan"
+		texturefile = "gfx/super_events/SIK_se_greater_turkestan.dds"
+	}
+	spriteType = {
+		name = "GFX_SIK_se_grand_turan"
+		texturefile = "gfx/super_events/SIK_se_grand_turan.dds"
+	}
+	spriteType = {
+		name = "GFX_SIK_se_east_turkestan_dawn"
+		texturefile = "gfx/super_events/SIK_se_east_turkestan_dawn.dds"
+	}
+	spriteType = {
+		name = "GFX_SIK_se_steppe_war"
+		texturefile = "gfx/super_events/SIK_se_steppe_war.dds"
+	}
+}

@@ -1,0 +1,471 @@
+ideas = {
+	country = {
+		SIK_fragile_frontier_authority = {
+			allowed = { always = no }
+			picture = generic_disjointed_gov
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.15
+				political_power_factor = -0.15
+				conscription_factor = -0.15
+				army_org_factor = -0.05
+			}
+		}
+
+		SIK_soviet_economic_leverage = {
+			allowed = { always = no }
+			picture = generic_communism_drift_bonus
+			removal_cost = -1
+			cancel = { has_war_with = SOV }
+			modifier = {
+				consumer_goods_factor = 0.10
+				communism_drift = 0.03
+				local_resources_factor = -0.10
+				trade_opinion_factor = 0.15
+			}
+		}
+
+		SIK_jadidist_renaissance = {
+			allowed = { always = no }
+			picture = generic_research_bonus
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.08
+				stability_factor = 0.08
+				political_power_factor = 0.10
+				consumer_goods_factor = -0.05
+			}
+		}
+
+		SIK_spirit_of_east_turkestan = {
+			allowed = { always = no }
+			picture = generic_morale_bonus
+			removal_cost = -1
+			modifier = {
+				conscription = 0.02
+				army_core_attack_factor = 0.10
+				army_core_defence_factor = 0.10
+				war_support_factor = 0.10
+			}
+		}
+
+		SIK_panturkic_destiny = {
+			allowed = { always = no }
+			picture = generic_manpower_bonus
+			removal_cost = -1
+			modifier = {
+				conscription = 0.03
+				non_core_manpower = 0.12
+				army_attack_factor = 0.10
+				justify_war_goal_time = -0.30
+				compliance_gain = 0.08
+			}
+		}
+
+		SIK_turan_imperium = {
+			allowed = { always = no }
+			picture = generic_victors_of_ww1
+			removal_cost = -1
+			modifier = {
+				conscription = 0.04
+				non_core_manpower = 0.20
+				army_attack_factor = 0.12
+				army_speed_factor = 0.10
+				industrial_capacity_factory = 0.10
+				stability_factor = 0.10
+				war_support_factor = 0.15
+			}
+		}
+
+		SIK_turkish_military_mission_idea = {
+			allowed = { always = no }
+			picture = generic_army_war_college
+			removal_cost = -1
+			modifier = {
+				experience_gain_army = 0.08
+				army_org_factor = 0.08
+				planning_speed = 0.15
+				training_time_army_factor = -0.10
+			}
+		}
+
+		SIK_grey_wolf_youth_idea = {
+			allowed = { always = no }
+			picture = generic_fascism_drift_bonus
+			removal_cost = -1
+			modifier = {
+				conscription = 0.025
+				war_support_factor = 0.10
+				army_morale_factor = 0.10
+				training_time_army_factor = -0.10
+			}
+		}
+
+		SIK_common_turkic_alphabet_idea = {
+			allowed = { always = no }
+			picture = generic_pp_unity_bonus
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.06
+				political_power_factor = 0.10
+				compliance_gain = 0.06
+			}
+		}
+
+		SIK_islamic_councils_idea = {
+			allowed = { always = no }
+			picture = PER_islamic_traditions_ns
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.12
+				war_support_factor = 0.10
+				conscription_factor = 0.15
+				army_morale_factor = 0.10
+				resistance_growth = -0.20
+			}
+		}
+
+		SIK_ghazi_frontier_hosts = {
+			allowed = { always = no }
+			picture = generic_war_preparation
+			removal_cost = -1
+			modifier = {
+				conscription = 0.025
+				cavalry_attack_factor = 0.15
+				cavalry_defence_factor = 0.10
+				attrition = -0.15
+				supply_consumption_factor = -0.10
+			}
+		}
+
+		SIK_chagatai_royal_banner = {
+			allowed = { always = no }
+			picture = generic_monarchist_uprising
+			removal_cost = -1
+			modifier = {
+				cavalry_attack_factor = 0.18
+				army_speed_factor = 0.10
+				war_support_factor = 0.12
+				non_core_manpower = 0.10
+				justify_war_goal_time = -0.25
+			}
+		}
+
+		SIK_chagatai_treasury_idea = {
+			allowed = { always = no }
+			picture = generic_goods_red_bonus
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.08
+				production_speed_buildings_factor = 0.10
+				trade_opinion_factor = 0.20
+			}
+		}
+
+		SIK_red_frontier_bastion = {
+			allowed = { always = no }
+			picture = saf_soviet_advisers
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.12
+				production_speed_arms_factory_factor = 0.15
+				army_org_factor = 0.08
+				conscription = 0.015
+			}
+		}
+
+		SIK_nkvd_border_guard_idea = {
+			allowed = { always = no }
+			picture = generic_secret_police
+			removal_cost = -1
+			modifier = {
+				resistance_target = -0.15
+				encryption_factor = 0.15
+				army_core_defence_factor = 0.08
+			}
+		}
+
+		SIK_kmt_western_arsenal = {
+			allowed = { always = no }
+			picture = CHI_the_republic_restored
+			removal_cost = -1
+			modifier = {
+				production_speed_arms_factory_factor = 0.15
+				production_speed_infrastructure_factor = 0.15
+				army_defence_factor = 0.10
+				stability_factor = 0.10
+			}
+		}
+
+		SIK_whampoa_western_branch_idea = {
+			allowed = { always = no }
+			picture = generic_infantry_bonus
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.08
+				max_planning = 0.15
+				army_leader_start_level = 1
+			}
+		}
+
+		SIK_taklamakan_fortress_economy = {
+			allowed = { always = no }
+			picture = generic_fortify_the_borders
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.08
+				production_speed_bunker_factor = 0.25
+				local_resources_factor = 0.15
+				army_core_defence_factor = 0.12
+				trade_opinion_factor = 0.25
+			}
+		}
+
+		SIK_altay_gold_reserves_idea = {
+			allowed = { always = no }
+			picture = SPR_seize_the_gold_reserves
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.10
+				political_power_factor = 0.15
+				industrial_capacity_factory = 0.08
+			}
+		}
+
+		SIK_silk_road_industrial_boom = {
+			allowed = { always = no }
+			picture = generic_production_bonus
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.12
+				industrial_capacity_factory = 0.10
+				local_resources_factor = 0.15
+				consumer_goods_factor = -0.05
+			}
+		}
+
+		SIK_steppe_mobility_doctrine = {
+			allowed = { always = no }
+			picture = generic_war_preparation
+			removal_cost = -1
+			modifier = {
+				cavalry_attack_factor = 0.12
+				motorized_attack_factor = 0.10
+				army_speed_factor = 0.10
+				out_of_supply_factor = -0.15
+				terrain_penalty_reduction = 0.10
+			}
+		}
+
+		SIK_desert_logistics_idea = {
+			allowed = { always = no }
+			picture = generic_supply_depot
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.15
+				attrition = -0.15
+				winter_attrition_factor = -0.15
+				heat_attrition_factor = -0.15
+			}
+		}
+
+		SIK_modern_frontier_corps = {
+			allowed = { always = no }
+			picture = generic_artillery_regiments
+			removal_cost = -1
+			modifier = {
+				army_artillery_attack_factor = 0.10
+				army_org_factor = 0.10
+				planning_speed = 0.15
+				experience_gain_army = 0.05
+			}
+		}
+
+		SIK_german_armored_mission_idea = {
+			allowed = { always = no }
+			picture = generic_acquire_tanks
+			removal_cost = -1
+			modifier = {
+				army_armor_attack_factor = 0.12
+				army_armor_speed_factor = 0.10
+				planning_speed = 0.15
+			}
+		}
+
+		SIK_allied_himalayan_lend_lease_idea = {
+			allowed = { always = no }
+			picture = generic_goods_red_bonus
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.08
+				industrial_capacity_factory = 0.12
+				supply_consumption_factor = -0.10
+			}
+		}
+
+		SIK_eurasian_third_pole_idea = {
+			allowed = { always = no }
+			picture = generic_victors_of_ww1
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.15
+				war_support_factor = 0.12
+				justify_war_goal_time = -0.25
+				army_attack_factor = 0.08
+				army_defence_factor = 0.08
+			}
+		}
+
+		SIK_national_bank_of_turkestan_idea = {
+			allowed = { always = no }
+			picture = generic_foreign_capital
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.08
+				production_speed_buildings_factor = 0.12
+				political_power_gain = 0.15
+			}
+		}
+
+		SIK_caspian_fleet_academy_idea = {
+			allowed = { always = no }
+			picture = generic_navy_bonus
+			removal_cost = -1
+			modifier = {
+				experience_gain_navy = 0.10
+				industrial_capacity_dockyard = 0.15
+				naval_coordination = 0.10
+			}
+		}
+
+		SIK_turan_space_program_idea = {
+			allowed = { always = no }
+			picture = generic_research_bonus
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.12
+				production_speed_rocket_site_factor = 0.25
+				air_range_factor = 0.15
+			}
+		}
+
+		SIK_silk_road_customs_union_idea = {
+			allowed = { always = no }
+			picture = generic_foreign_capital
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.07
+				trade_opinion_factor = 0.35
+				production_speed_buildings_factor = 0.10
+				local_resources_factor = 0.12
+			}
+		}
+
+		SIK_altay_wolf_commandos_idea = {
+			allowed = { always = no }
+			picture = generic_manpower_bonus
+			removal_cost = -1
+			modifier = {
+				special_forces_cap = 0.15
+				special_forces_attack_factor = 0.15
+				special_forces_defence_factor = 0.15
+				acclimatization_cold_climate_gain_factor = 0.25
+				acclimatization_hot_climate_gain_factor = 0.25
+			}
+		}
+
+		SIK_turkic_women_corps_idea = {
+			allowed = { always = no }
+			picture = generic_pp_unity_bonus
+			removal_cost = -1
+			modifier = {
+				conscription = 0.02
+				industrial_capacity_factory = 0.10
+				stability_factor = 0.05
+			}
+		}
+
+		SIK_gokturk_heritage_idea = {
+			allowed = { always = no }
+			picture = generic_morale_bonus
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.12
+				army_core_attack_factor = 0.10
+				army_core_defence_factor = 0.10
+				cavalry_attack_factor = 0.10
+			}
+		}
+
+		SIK_great_steppe_fortress_idea = {
+			allowed = { always = no }
+			picture = generic_fortify_the_borders
+			removal_cost = -1
+			modifier = {
+				production_speed_bunker_factor = 0.25
+				max_dig_in = 5
+				dig_in_speed_factor = 0.20
+			}
+		}
+
+		SIK_turkestan_general_staff_idea = {
+			allowed = { always = no }
+			picture = generic_army_war_college
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.10
+				max_planning = 0.20
+				planning_speed = 0.20
+				command_power_gain_mult = 0.25
+			}
+		}
+
+		SIK_timurid_resurgence_idea = {
+			allowed = { always = no }
+			picture = generic_monarchist_uprising
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.12
+				cavalry_attack_factor = 0.15
+				justify_war_goal_time = -0.30
+				non_core_manpower = 0.15
+			}
+		}
+
+		SIK_white_russian_legion_idea = {
+			allowed = { always = no }
+			picture = generic_war_preparation
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.08
+				army_attack_factor = 0.08
+				experience_gain_army = 0.06
+				conscription = 0.015
+			}
+		}
+
+		SIK_eleven_point_peace_idea = {
+			allowed = { always = no }
+			picture = generic_pp_unity_bonus
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.15
+				compliance_gain = 0.10
+				consumer_goods_factor = -0.05
+				political_power_factor = 0.10
+			}
+		}
+
+		SIK_red_star_inner_asia_idea = {
+			allowed = { always = no }
+			picture = generic_communism_drift_bonus
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.15
+				conscription = 0.025
+				war_support_factor = 0.12
+				army_morale_factor = 0.10
+			}
+		}
+	}
+}

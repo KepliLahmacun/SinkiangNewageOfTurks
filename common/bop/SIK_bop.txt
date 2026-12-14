@@ -1,0 +1,100 @@
+SIK_sinkiang_power_balance = {
+	initial_value = -0.15
+	left_side = SIK_bop_sheng_side
+	right_side = SIK_bop_turkic_side
+	decision_category = SIK_bop_category
+
+	range = {
+		id = SIK_bop_precarious_truce
+		min = -0.15
+		max = 0.15
+		modifier = {
+			stability_factor = -0.05
+			political_power_factor = -0.05
+		}
+	}
+
+	# Left Side: Sheng Shicai & Urumqi Apparatus
+	side = {
+		id = SIK_bop_sheng_side
+		icon = GFX_bop_SIK_sheng_side
+
+		range = {
+			id = SIK_bop_sheng_low
+			min = -0.45
+			max = -0.15
+			modifier = {
+				political_power_factor = 0.05
+				production_speed_buildings_factor = 0.05
+				conscription_factor = -0.05
+			}
+		}
+		range = {
+			id = SIK_bop_sheng_medium
+			min = -0.75
+			max = -0.45
+			modifier = {
+				political_power_factor = 0.10
+				production_speed_buildings_factor = 0.10
+				industrial_capacity_factory = 0.05
+				conscription_factor = -0.10
+				resistance_target = 0.05
+			}
+		}
+		range = {
+			id = SIK_bop_sheng_total
+			min = -1.00
+			max = -0.75
+			modifier = {
+				political_power_factor = 0.15
+				production_speed_buildings_factor = 0.15
+				industrial_capacity_factory = 0.10
+				stability_factor = 0.05
+				conscription_factor = -0.15
+				resistance_target = 0.10
+			}
+		}
+	}
+
+	# Right Side: Turkic-Islamic Frontier Coalition
+	side = {
+		id = SIK_bop_turkic_side
+		icon = GFX_bop_SIK_turkic_side
+
+		range = {
+			id = SIK_bop_turkic_low
+			min = 0.15
+			max = 0.45
+			modifier = {
+				conscription_factor = 0.08
+				army_core_defence_factor = 0.05
+				cavalry_attack_factor = 0.05
+			}
+		}
+		range = {
+			id = SIK_bop_turkic_medium
+			min = 0.45
+			max = 0.75
+			modifier = {
+				conscription_factor = 0.15
+				army_core_defence_factor = 0.10
+				cavalry_attack_factor = 0.10
+				war_support_factor = 0.08
+				political_power_factor = -0.05
+			}
+		}
+		range = {
+			id = SIK_bop_turkic_total
+			min = 0.75
+			max = 1.00
+			modifier = {
+				conscription_factor = 0.25
+				army_core_defence_factor = 0.15
+				army_core_attack_factor = 0.10
+				cavalry_attack_factor = 0.15
+				war_support_factor = 0.12
+				stability_factor = 0.05
+			}
+		}
+	}
+}

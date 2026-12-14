@@ -1,0 +1,14 @@
+# Trigger a Sinkiang: New Age of Turks Super-Event
+# Usage:
+#   set_temp_variable = { SIK_se_id = 1 }
+#   SIK_show_super_event = yes
+SIK_show_super_event = {
+	set_global_flag = SIK_super_event_active
+	set_variable = { global.SIK_active_super_event_id = SIK_se_id }
+	every_country = {
+		limit = { is_ai = no }
+		clr_country_flag = SIK_super_event_closed
+		set_country_flag = SIK_super_event_visible
+		scoped_sound_effect = "peace_summary_message"
+	}
+}

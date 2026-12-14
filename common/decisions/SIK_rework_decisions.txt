@@ -1,0 +1,724 @@
+SIK_bop_category = {
+	SIK_bop_empower_urumqi_police = {
+		icon = GFX_decision_generic_police_action
+		cost = 35
+		days_remove = 45
+		days_re_enable = 60
+		available = {
+			NOT = { has_country_flag = SIK_path_locked }
+		}
+		complete_effect = {
+			add_power_balance_value = {
+				id = SIK_sinkiang_power_balance
+				value = -0.15
+			}
+			add_stability = -0.02
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+
+	SIK_bop_request_soviet_advisors = {
+		icon = GFX_decision_generic_army_support
+		cost = 40
+		days_remove = 60
+		days_re_enable = 90
+		available = {
+			NOT = { has_war_with = SOV }
+			NOT = { has_country_flag = SIK_path_locked }
+		}
+		complete_effect = {
+			add_power_balance_value = {
+				id = SIK_sinkiang_power_balance
+				value = -0.20
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 500
+				producer = SOV
+			}
+		}
+		ai_will_do = {
+			base = 4
+		}
+	}
+
+	SIK_bop_convene_kashgar_elders = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 35
+		days_remove = 45
+		days_re_enable = 60
+		available = {
+			NOT = { has_country_flag = SIK_path_locked }
+		}
+		complete_effect = {
+			add_power_balance_value = {
+				id = SIK_sinkiang_power_balance
+				value = 0.15
+			}
+			add_manpower = 15000
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+
+	SIK_bop_arm_altay_riders = {
+		icon = GFX_decision_generic_prepare_civil_war
+		cost = 40
+		days_remove = 60
+		days_re_enable = 90
+		available = {
+			NOT = { has_country_flag = SIK_path_locked }
+		}
+		complete_effect = {
+			add_power_balance_value = {
+				id = SIK_sinkiang_power_balance
+				value = 0.20
+			}
+			army_experience = 10
+			add_war_support = 0.04
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+
+	SIK_bop_negotiate_kumul_autonomy = {
+		icon = GFX_decision_eng_trade_unions_support
+		cost = 50
+		fire_only_once = yes
+		available = {
+			controls_state = 760
+		}
+		complete_effect = {
+			add_power_balance_value = {
+				id = SIK_sinkiang_power_balance
+				value = 0.15
+			}
+			760 = {
+				if = {
+					limit = { has_dynamic_modifier = { modifier = SIK_state_autonomous_prefecture } }
+					remove_dynamic_modifier = { modifier = SIK_state_autonomous_prefecture }
+				}
+				add_dynamic_modifier = { modifier = SIK_state_turkic_awakening }
+			}
+			add_stability = 0.05
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	SIK_mission_consolidate_xinjiang = {
+		icon = GFX_decision_generic_nationalism
+		allowed = { original_tag = SIK }
+		activation = {
+			NOT = { has_country_flag = SIK_xinjiang_consolidated_done }
+		}
+		available = {
+			controls_state = 617
+			controls_state = 618
+			controls_state = 619
+			controls_state = 760
+			has_stability > 0.50
+		}
+		is_good = no
+		days_mission_timeout = 365
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = SIK_xinjiang_consolidated_done
+			add_political_power = 100
+			add_stability = 0.08
+			617 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		timeout_effect = {
+			set_country_flag = SIK_xinjiang_consolidated_done
+			add_stability = -0.05
+			add_political_power = -50
+		}
+	}
+}
+
+SIK_turkestan_formables_category = {
+	SIK_decision_integrate_khotan = {
+		icon = GFX_decision_infiltrate_state
+		cost = 50
+		fire_only_once = yes
+		visible = {
+			country_exists = KHM
+			NOT = { has_war_with = KHM }
+		}
+		available = {
+			OR = {
+				has_country_flag = SIK_turkic_path
+				has_country_flag = SIK_islamic_path
+			}
+		}
+		complete_effect = {
+			KHM = {
+				country_event = { id = sik_rework.10 days = 2 }
+			}
+		}
+		ai_will_do = {
+			base = 20
+		}
+	}
+
+	SIK_decision_rally_central_asian_volunteers = {
+		icon = GFX_decision_generic_military
+		cost = 50
+		days_re_enable = 180
+		visible = {
+			OR = {
+				has_country_flag = SIK_turkic_path
+				has_country_flag = SIK_islamic_path
+			}
+		}
+		available = {
+			has_war = yes
+		}
+		complete_effect = {
+			SIK_ensure_altay_cavalry_template = yes
+			add_manpower = 35000
+			add_war_support = 0.03
+			capital_scope = {
+				create_unit = {
+					division = "name = \"Turkestan Steppe Riders\" division_template = \"Altay Süvari Alayı\" start_experience_factor = 0.3"
+					owner = ROOT
+				}
+			}
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	SIK_form_greater_turkestan = {
+		icon = generic_form_nation
+		cost = 50
+		fire_only_once = yes
+		visible = {
+			OR = {
+				has_country_flag = SIK_turkic_path
+				has_country_flag = SIK_islamic_path
+				has_completed_focus = SIK_greater_turkestan_ambition
+			}
+			NOT = { has_country_flag = SIK_formed_greater_turkestan }
+		}
+		available = {
+			controls_state = 617
+			controls_state = 619
+			controls_state = 586 # Alma-Ata
+			controls_state = 732 # Kyrgyzstan
+			controls_state = 405 # Tashkent
+			controls_state = 585 # Urgench / Khiva
+			controls_state = 584 # Turkmenistan
+		}
+		complete_effect = {
+			set_country_flag = SIK_formed_greater_turkestan
+			set_cosmetic_tag = SIK_greater_turkestan
+			add_stability = 0.10
+			add_war_support = 0.10
+			add_political_power = 150
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							state = 402
+							state = 404
+							state = 405
+							state = 406
+							state = 407
+							state = 583
+							state = 584
+							state = 585
+							state = 586
+							state = 587
+							state = 588
+							state = 589
+							state = 590
+							state = 732
+							state = 742
+							state = 823
+							state = 830
+							state = 831
+							state = 832
+							state = 881
+							state = 882
+						}
+					}
+					add_core_of = ROOT
+				}
+			}
+			custom_effect_tooltip = SIK_form_greater_turkestan_tt
+			news_event = { id = sik_rework.50 days = 1 }
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+	SIK_form_grand_turan = {
+		icon = generic_form_nation
+		cost = 75
+		fire_only_once = yes
+		visible = {
+			has_country_flag = SIK_formed_greater_turkestan
+			NOT = { has_country_flag = SIK_formed_turan }
+		}
+		available = {
+			controls_state = 229 # Azerbaijan / Baku
+			controls_state = 49  # Ankara
+			controls_state = 341 # Istanbul
+			controls_state = 329 # Tannu Tuva
+			controls_state = 654 # Altay
+		}
+		complete_effect = {
+			set_country_flag = SIK_formed_turan
+			set_cosmetic_tag = SIK_turan_union
+			set_party_name = {
+				ideology = fascism
+				long_name = SIK_turan_party_long
+				name = SIK_turan_party
+			}
+			set_party_name = {
+				ideology = democratic
+				long_name = SIK_turan_party_long
+				name = SIK_turan_party
+			}
+			set_party_name = {
+				ideology = neutrality
+				long_name = SIK_turan_party_long
+				name = SIK_turan_party
+			}
+			add_ideas = SIK_turan_imperium
+			add_stability = 0.15
+			add_war_support = 0.15
+			add_political_power = 200
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							is_core_of = TUR
+							is_core_of = AZR
+							is_core_of = TAN
+							state = 249 # Kazan
+							state = 251 # Kuibyshev
+							state = 651 # Ufa
+							state = 652 # Orenburg
+							state = 654 # Altay
+							state = 568 # Krasnoyarsk
+							state = 574 # Yakutsk
+						}
+					}
+					add_core_of = ROOT
+				}
+			}
+			custom_effect_tooltip = SIK_form_grand_turan_tt
+			news_event = { id = sik_rework.51 days = 1 }
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+}
+
+SIK_central_asian_uprising_category = {
+	SIK_arm_kazakh_steppe_cells = {
+		icon = GFX_decision_generic_prepare_civil_war
+		cost = 50
+		days_remove = 45
+		fire_only_once = yes
+		available = {
+			has_equipment = { infantry_equipment > 499 }
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -500
+			}
+		}
+		remove_effect = {
+			SIK_ensure_altay_cavalry_template = yes
+			set_country_flag = SIK_kazakh_cells_ready
+			add_manpower = 30000
+			618 = {
+				create_unit = {
+					division = "name = \"Yedisu Kazak Kurtuluş Süvarisi\" division_template = \"Altay Süvari Alayı\" start_experience_factor = 0.35"
+					owner = ROOT
+				}
+			}
+		}
+		ai_will_do = { base = 15 }
+	}
+
+	SIK_ignite_fergana_basmachi = {
+		icon = GFX_decision_generic_ignite_civil_war
+		cost = 60
+		days_remove = 30
+		fire_only_once = yes
+		available = {
+			has_war_with = SOV
+		}
+		remove_effect = {
+			SIK_ensure_altay_cavalry_template = yes
+			add_manpower = 45000
+			add_war_support = 0.08
+			619 = {
+				create_unit = {
+					division = "name = \"1. Fergana Basmacı Alayı\" division_template = \"Altay Süvari Alayı\" start_experience_factor = 0.4"
+					owner = ROOT
+				}
+				create_unit = {
+					division = "name = \"2. Semerkant Gönüllü Alayı\" division_template = \"Altay Süvari Alayı\" start_experience_factor = 0.35"
+					owner = ROOT
+				}
+			}
+			SOV = {
+				add_stability = -0.05
+			}
+		}
+		ai_will_do = { base = 25 }
+	}
+
+	SIK_rally_kyrgyz_mountaineers = {
+		icon = GFX_decision_generic_military
+		cost = 45
+		days_remove = 35
+		fire_only_once = yes
+		available = {
+			controls_state = 617
+		}
+		remove_effect = {
+			SIK_ensure_tianshan_mtn_template = yes
+			add_manpower = 20000
+			army_experience = 20
+			617 = {
+				create_unit = {
+					division = "name = \"Kırgız Tanrı Dağları Alayı\" division_template = \"Tanrı Dağları Dağcı Tugayı\" start_experience_factor = 0.35"
+					owner = ROOT
+				}
+			}
+		}
+		ai_will_do = { base = 12 }
+	}
+
+	SIK_sabotage_turksib_railway = {
+		icon = GFX_decision_infiltrate_state
+		cost = 50
+		days_remove = 180
+		fire_only_once = yes
+		available = {
+			has_war_with = SOV
+		}
+		modifier = {
+			army_attack_factor = 0.08
+			supply_consumption_factor = -0.10
+		}
+		complete_effect = {
+			586 = {
+				damage_building = {
+					type = infrastructure
+					damage = 2
+				}
+			}
+			589 = {
+				damage_building = {
+					type = infrastructure
+					damage = 2
+				}
+			}
+		}
+		ai_will_do = { base = 20 }
+	}
+}
+
+SIK_silk_road_projects_category = {
+	SIK_project_karamay_gushers = {
+		icon = GFX_decision_oil
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+		available = {
+			controls_state = 618
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		modifier = {
+			civilian_factory_use = 2
+		}
+		remove_effect = {
+			add_resource = {
+				type = oil
+				amount = 10
+				state = 618
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	SIK_project_altay_tungsten_rush = {
+		icon = GFX_decision_tungsten
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+		available = {
+			controls_state = 618
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		modifier = {
+			civilian_factory_use = 2
+		}
+		remove_effect = {
+			add_resource = {
+				type = tungsten
+				amount = 8
+				state = 618
+			}
+			add_resource = {
+				type = steel
+				amount = 6
+				state = 618
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	SIK_project_kashgar_bazaar_boom = {
+		icon = GFX_decision_generic_construction
+		cost = 50
+		days_remove = 75
+		fire_only_once = yes
+		available = {
+			controls_state = 619
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		modifier = {
+			civilian_factory_use = 2
+		}
+		remove_effect = {
+			619 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	SIK_project_urumqi_supply_depot = {
+		icon = GFX_decision_generic_operation
+		cost = 40
+		days_remove = 50
+		fire_only_once = yes
+		available = {
+			controls_state = 617
+			controls_state = 760
+		}
+		remove_effect = {
+			617 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			760 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment
+				amount = 250
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+}
+
+SIK_turan_diplomacy_decisions_category = {
+	SIK_decision_invite_azerbaijan = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 35
+		fire_only_once = yes
+		visible = {
+			country_exists = AZR
+			is_faction_leader = yes
+			NOT = { has_war_with = AZR }
+		}
+		available = {
+			AZR = { is_in_faction = no }
+		}
+		complete_effect = {
+			add_to_faction = AZR
+			AZR = { add_opinion_modifier = { target = ROOT modifier = large_increase } }
+		}
+		ai_will_do = { base = 50 }
+	}
+
+	SIK_decision_broadcast_turkic_radio = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 35
+		days_remove = 90
+		days_re_enable = 120
+		available = {
+			has_completed_focus = SIK_turkestan_broadcasting_network
+		}
+		modifier = {
+			war_support_weekly = 0.005
+			political_power_gain = 0.15
+		}
+		complete_effect = {
+			if = {
+				limit = { has_war_with = SOV }
+				SOV = { add_war_support = -0.02 }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	SIK_decision_mobilize_steppe_reserves = {
+		icon = GFX_decision_generic_military
+		cost = 60
+		days_re_enable = 240
+		available = {
+			has_war = yes
+			surrender_progress > 0.05
+		}
+		complete_effect = {
+			SIK_ensure_altay_cavalry_template = yes
+			add_manpower = 50000
+			capital_scope = {
+				create_unit = {
+					division = "name = \"Bozkır İhtiyat Süvarisi\" division_template = \"Altay Süvari Alayı\" start_experience_factor = 0.3"
+					owner = ROOT
+				}
+				create_unit = {
+					division = "name = \"Altay İhtiyat Süvarisi\" division_template = \"Altay Süvari Alayı\" start_experience_factor = 0.3"
+					owner = ROOT
+				}
+			}
+		}
+		ai_will_do = { base = 20 }
+	}
+
+	SIK_decision_integrate_central_asian_puppets = {
+		icon = generic_form_nation
+		cost = 75
+		fire_only_once = yes
+		visible = {
+			has_country_flag = SIK_formed_greater_turkestan
+			any_subject_country = {
+				OR = {
+					original_tag = KAZ
+					original_tag = UZB
+					original_tag = KYR
+					original_tag = TAJ
+					original_tag = TMS
+					original_tag = TAN
+				}
+			}
+		}
+		complete_effect = {
+			every_subject_country = {
+				limit = {
+					OR = {
+						original_tag = KAZ
+						original_tag = UZB
+						original_tag = KYR
+						original_tag = TAJ
+						original_tag = TMS
+						original_tag = TAN
+					}
+				}
+				ROOT = {
+					annex_country = {
+						target = PREV
+						transfer_troops = yes
+					}
+				}
+			}
+			add_stability = 0.05
+		}
+		ai_will_do = { base = 50 }
+	}
+}
+
+SIK_achievements_category = {
+	SIK_ach_sky_blue_banner = {
+		icon = GFX_decision_generic_nationalism
+		fire_only_once = yes
+		available = {
+			has_country_flag = SIK_sheng_overthrown
+		}
+		complete_effect = {
+			add_political_power = 50
+			add_stability = 0.05
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	SIK_ach_silk_road_lord = {
+		icon = GFX_decision_generic_construction
+		fire_only_once = yes
+		available = {
+			has_completed_focus = SIK_trans_xinjiang_railway
+			num_of_factories > 19
+		}
+		complete_effect = {
+			add_political_power = 75
+			add_stability = 0.05
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	SIK_ach_greater_turkestan = {
+		icon = generic_form_nation
+		fire_only_once = yes
+		available = {
+			has_country_flag = SIK_formed_greater_turkestan
+		}
+		complete_effect = {
+			add_political_power = 100
+			army_experience = 50
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	SIK_ach_altay_to_bosphorus = {
+		icon = generic_form_nation
+		fire_only_once = yes
+		available = {
+			has_country_flag = SIK_formed_turan
+		}
+		complete_effect = {
+			add_political_power = 150
+			add_stability = 0.10
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	SIK_ach_king_of_taklamakan = {
+		icon = GFX_decision_generic_political_discourse
+		fire_only_once = yes
+		available = {
+			has_completed_focus = SIK_king_of_the_taklamakan
+			has_completed_focus = SIK_taklamakan_fortress
+		}
+		complete_effect = {
+			add_political_power = 100
+			add_war_support = 0.10
+		}
+		ai_will_do = { base = 100 }
+	}
+}

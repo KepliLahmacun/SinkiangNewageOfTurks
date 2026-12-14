@@ -1,0 +1,3108 @@
+focus_tree = {
+	id = SIK_new_age_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 50
+			tag = SIK
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 1450 }
+
+	# =========================================================================
+	# OPENING TRUNK (x = 12)
+	# =========================================================================
+
+	focus = {
+		id = SIK_crossroads_of_inner_asia
+		icon = GFX_goal_generic_demand_territory
+		x = 12
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 25 }
+
+		completion_reward = {
+			add_political_power = 120
+			country_event = { id = sik_rework.2 days = 15 }
+		}
+	}
+
+	# =========================================================================
+	# BRANCH 1: EAST TURKESTAN REPUBLIC & PAN-TURKIC / TURAN PATH (x = 1..8)
+	# =========================================================================
+
+	focus = {
+		id = SIK_awaken_east_turkestan
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = SIK_crossroads_of_inner_asia }
+		mutually_exclusive = { focus = SIK_rally_the_frontier_faithful focus = SIK_consolidate_urumqi_rule }
+		x = 5
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		available = {
+			OR = {
+				power_balance_value = {
+					id = SIK_sinkiang_power_balance
+					value > 0.14
+				}
+				has_country_flag = SIK_sheng_overthrown
+			}
+		}
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			set_country_flag = SIK_turkic_path
+			set_country_flag = SIK_path_locked
+			remove_ideas = SIK_fragile_frontier_authority
+			remove_ideas = SIK_soviet_economic_leverage
+			add_ideas = SIK_spirit_of_east_turkestan
+			add_power_balance_value = {
+				id = SIK_sinkiang_power_balance
+				value = 0.35
+			}
+			country_event = { id = sik_rework.4 days = 1 }
+		}
+	}
+
+	# Sub-branch 1A: Isa Yusuf Alptekin — Democratic East Turkestan Republic
+	focus = {
+		id = SIK_isa_yusuf_republic
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = SIK_awaken_east_turkestan }
+		mutually_exclusive = { focus = SIK_bugra_panturkic_banner }
+		x = 3
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+			}
+			promote_character = SIK_isa_yusuf_alptekin
+			set_party_name = {
+				ideology = democratic
+				long_name = SIK_alptekin_party_long
+				name = SIK_alptekin_party
+			}
+			add_popularity = { ideology = democratic popularity = 0.45 }
+			set_cosmetic_tag = SIK_east_turkestan_republic
+			if = {
+				limit = { has_idea = SIK_battle_for_sinkiang }
+				remove_ideas = SIK_battle_for_sinkiang
+			}
+			add_stability = 0.10
+		}
+	}
+
+	focus = {
+		id = SIK_constitutional_assembly
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = SIK_isa_yusuf_republic }
+		x = 1
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_political_power = 120
+			add_stability = 0.08
+			add_popularity = { ideology = democratic popularity = 0.15 }
+		}
+	}
+
+	focus = {
+		id = SIK_jadidist_universities
+		icon = GFX_focus_research
+		prerequisite = { focus = SIK_isa_yusuf_republic }
+		x = 3
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			add_ideas = SIK_jadidist_renaissance
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = SIK_free_press_and_turkic_alphabet
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = SIK_constitutional_assembly }
+		prerequisite = { focus = SIK_jadidist_universities }
+		x = 2
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = SIK_common_turkic_alphabet_idea
+			617 = { add_dynamic_modifier = { modifier = SIK_state_silk_road_hub } }
+		}
+	}
+
+	focus = {
+		id = SIK_silk_road_diplomacy
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = SIK_jadidist_universities }
+		x = 4
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_political_power = 100
+			TUR = {
+				add_opinion_modifier = { target = ROOT modifier = large_increase }
+			}
+			ENG = {
+				add_opinion_modifier = { target = ROOT modifier = medium_increase }
+			}
+			USA = {
+				add_opinion_modifier = { target = ROOT modifier = medium_increase }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_ankara_military_mission
+		icon = GFX_goal_generic_military_deal
+		prerequisite = { focus = SIK_silk_road_diplomacy }
+		x = 3
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		available = {
+			country_exists = TUR
+			NOT = { has_war_with = TUR }
+		}
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			TUR = {
+				country_event = { id = sik_rework.20 days = 2 }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_turkic_commonwealth_charter
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = SIK_free_press_and_turkic_alphabet }
+		prerequisite = { focus = SIK_ankara_military_mission }
+		x = 2
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			if = {
+				limit = { is_in_faction = no }
+				create_faction = SIK_turkestan_pact_faction
+			}
+			if = {
+				limit = {
+					country_exists = TUR
+					NOT = { has_war_with = TUR }
+					TUR = { is_in_faction = no }
+				}
+				TUR = { country_event = { id = sik_rework.21 days = 2 } }
+			}
+			add_political_power = 100
+		}
+	}
+
+	# Sub-branch 1B: Mehmet Emin Bugra & Osman Batur — Pan-Turkic / Turan Path
+	focus = {
+		id = SIK_bugra_panturkic_banner
+		icon = GFX_goal_support_fascism
+		prerequisite = { focus = SIK_awaken_east_turkestan }
+		mutually_exclusive = { focus = SIK_isa_yusuf_republic }
+		x = 7
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			set_politics = {
+				ruling_party = fascism
+				elections_allowed = no
+			}
+			promote_character = SIK_mehmet_emin_bugra
+			set_party_name = {
+				ideology = fascism
+				long_name = SIK_bugra_party_long
+				name = SIK_bugra_party
+			}
+			add_popularity = { ideology = fascism popularity = 0.45 }
+			set_cosmetic_tag = SIK_east_turkestan_republic
+			if = {
+				limit = { has_idea = SIK_battle_for_sinkiang }
+				remove_ideas = SIK_battle_for_sinkiang
+			}
+			add_war_support = 0.15
+		}
+	}
+
+	focus = {
+		id = SIK_altay_cavalry_hosts
+		icon = GFX_goal_generic_cavalry
+		prerequisite = { focus = SIK_bugra_panturkic_banner }
+		x = 6
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			division_template = {
+				name = "Altay Süvari Alayı"
+				regiments = {
+					cavalry = { x = 0 y = 0 }
+					cavalry = { x = 0 y = 1 }
+					cavalry = { x = 0 y = 2 }
+					cavalry = { x = 1 y = 0 }
+					cavalry = { x = 1 y = 1 }
+					cavalry = { x = 1 y = 2 }
+				}
+				support = {
+					recon = { x = 0 y = 0 }
+				}
+			}
+			618 = {
+				add_dynamic_modifier = { modifier = SIK_state_turkic_awakening }
+				create_unit = {
+					division = "name = \"1. Altay Bozkurt Süvarisi\" division_template = \"Altay Süvari Alayı\" start_experience_factor = 0.4"
+					owner = ROOT
+				}
+				create_unit = {
+					division = "name = \"2. Altay Bozkurt Süvarisi\" division_template = \"Altay Süvari Alayı\" start_experience_factor = 0.4"
+					owner = ROOT
+				}
+				create_unit = {
+					division = "name = \"3. Tarım Akıncıları\" division_template = \"Altay Süvari Alayı\" start_experience_factor = 0.3"
+					owner = ROOT
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_osman_batur_supreme_marshal
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = SIK_bugra_panturkic_banner }
+		x = 8
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			army_experience = 40
+			add_command_power = 50
+			SIK_osman_batur = {
+				add_skill_level = 1
+				add_attack = 1
+				add_logistics = 1
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_grey_wolf_youth_corps
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = SIK_altay_cavalry_hosts }
+		prerequisite = { focus = SIK_osman_batur_supreme_marshal }
+		x = 6
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			add_ideas = SIK_grey_wolf_youth_idea
+			add_manpower = 45000
+		}
+	}
+
+	# Convergence for East Turkestan paths
+	focus = {
+		id = SIK_unify_tarim_and_khotan
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = SIK_silk_road_diplomacy focus = SIK_grey_wolf_youth_corps }
+		x = 5
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		ai_will_do = { factor = 20 }
+
+		completion_reward = {
+			if = {
+				limit = { country_exists = KHM }
+				KHM = { country_event = { id = sik_rework.10 days = 2 } }
+			}
+			else = {
+				619 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+				add_manpower = 40000
+			}
+			619 = { add_dynamic_modifier = { modifier = SIK_state_turkic_awakening } }
+		}
+	}
+
+	focus = {
+		id = SIK_ankara_turan_brotherhood
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = SIK_grey_wolf_youth_corps }
+		x = 7
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		available = {
+			country_exists = TUR
+			NOT = { has_war_with = TUR }
+		}
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			if = {
+				limit = { is_in_faction = no }
+				create_faction = SIK_turkestan_pact_faction
+			}
+			TUR = {
+				country_event = { id = sik_rework.21 days = 2 }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_greater_turkestan_ambition
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = { focus = SIK_unify_tarim_and_khotan }
+		x = 5
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			add_ideas = SIK_panturkic_destiny
+			set_rule = { can_create_factions = yes }
+			if = {
+				limit = { is_in_faction = no }
+				create_faction = SIK_turkestan_pact_faction
+			}
+			every_state = {
+				limit = {
+					OR = {
+						state = 586
+						state = 732
+						state = 405
+						state = 585
+						state = 584
+						state = 742
+						state = 589
+						state = 588
+					}
+				}
+				add_claim_by = ROOT
+			}
+			create_wargoal = {
+				type = take_state_focus
+				target = SOV
+				generator = { 586 732 405 }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_liberate_baku_and_caucasus
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = SIK_ankara_turan_brotherhood }
+		prerequisite = { focus = SIK_greater_turkestan_ambition }
+		x = 7
+		y = 7
+		cost = 10
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			229 = { add_claim_by = ROOT }
+			230 = { add_claim_by = ROOT }
+			231 = { add_claim_by = ROOT }
+			232 = { add_claim_by = ROOT }
+			add_war_support = 0.10
+			army_experience = 35
+		}
+	}
+
+	focus = {
+		id = SIK_march_of_turan
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = SIK_greater_turkestan_ambition }
+		x = 5
+		y = 7
+		cost = 10
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_war_support = 0.15
+			army_experience = 50
+			every_state = {
+				limit = {
+					OR = {
+						state = 229 # Baku
+						state = 329 # Tannu Tuva
+						state = 654 # Altay
+						state = 249 # Kazan
+						state = 651 # Ufa
+						state = 652 # Orenburg
+					}
+				}
+				add_claim_by = ROOT
+			}
+			if = {
+				limit = {
+					country_exists = TAN
+					NOT = { is_in_faction_with = TAN }
+				}
+				create_wargoal = { type = annex_everything target = TAN }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_liberate_idel_ural_and_siberia
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = SIK_march_of_turan }
+		x = 4
+		y = 8
+		cost = 10
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 249
+						state = 251
+						state = 651
+						state = 652
+						state = 568
+						state = 574
+					}
+				}
+				add_core_of = ROOT
+			}
+			add_manpower = 75000
+		}
+	}
+
+	focus = {
+		id = SIK_eternal_turan_empire
+		icon = GFX_focus_generic_strike_at_democracy1
+		prerequisite = { focus = SIK_march_of_turan }
+		prerequisite = { focus = SIK_liberate_baku_and_caucasus }
+		x = 6
+		y = 8
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			add_political_power = 200
+			add_stability = 0.15
+			add_war_support = 0.15
+			if = {
+				limit = { NOT = { has_idea = SIK_turan_imperium } }
+				add_ideas = SIK_turan_imperium
+			}
+			country_event = { id = sik_rework.25 days = 1 }
+		}
+	}
+
+	# =========================================================================
+	# BRANCH 2: ISLAMIC REPUBLIC & KUMUL-CHAGATAI KHANATE (x = 10..15)
+	# =========================================================================
+
+	focus = {
+		id = SIK_rally_the_frontier_faithful
+		icon = GFX_goal_generic_military_deal
+		prerequisite = { focus = SIK_crossroads_of_inner_asia }
+		mutually_exclusive = { focus = SIK_awaken_east_turkestan focus = SIK_consolidate_urumqi_rule }
+		x = 12
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		available = {
+			OR = {
+				power_balance_value = {
+					id = SIK_sinkiang_power_balance
+					value > 0.14
+				}
+				has_country_flag = SIK_sheng_overthrown
+			}
+		}
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			set_country_flag = SIK_islamic_path
+			set_country_flag = SIK_path_locked
+			remove_ideas = SIK_fragile_frontier_authority
+			remove_ideas = SIK_soviet_economic_leverage
+			set_politics = {
+				ruling_party = neutrality
+				elections_allowed = no
+			}
+			promote_character = SIK_hoca_niyaz_haci
+			add_popularity = { ideology = neutrality popularity = 0.45 }
+			add_power_balance_value = {
+				id = SIK_sinkiang_power_balance
+				value = 0.35
+			}
+			if = {
+				limit = { has_idea = SIK_battle_for_sinkiang }
+				remove_ideas = SIK_battle_for_sinkiang
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_islamic_republic_etr
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = SIK_rally_the_frontier_faithful }
+		mutually_exclusive = { focus = SIK_crown_yolbars_khan }
+		x = 10
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			set_cosmetic_tag = SIK_islamic_etr
+			set_party_name = {
+				ideology = neutrality
+				long_name = SIK_islamic_shura_party_long
+				name = SIK_islamic_shura_party
+			}
+			SIK_alihan_tore = {
+				add_country_leader_role = {
+					promote_leader = yes
+					country_leader = {
+						ideology = despotism
+						desc = SIK_alihan_tore_desc
+						traits = { SIK_ili_scholar_statesman }
+						expire = "1965.1.1.1"
+						id = -1
+					}
+				}
+			}
+			add_ideas = SIK_islamic_councils_idea
+		}
+	}
+
+	focus = {
+		id = SIK_call_the_ghazis
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = SIK_islamic_republic_etr }
+		x = 10
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = SIK_ghazi_frontier_hosts
+			add_manpower = 60000
+		}
+	}
+
+	focus = {
+		id = SIK_sharia_and_jadid_synthesis
+		icon = GFX_focus_research
+		prerequisite = { focus = SIK_islamic_republic_etr }
+		x = 12
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_research_slot = 1
+			add_stability = 0.08
+		}
+	}
+
+	focus = {
+		id = SIK_ally_afghanistan_and_iran
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = SIK_call_the_ghazis }
+		x = 10
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			AFG = { add_opinion_modifier = { target = ROOT modifier = large_increase } }
+			PER = { add_opinion_modifier = { target = ROOT modifier = large_increase } }
+			TUR = { add_opinion_modifier = { target = ROOT modifier = medium_increase } }
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = SIK_crown_yolbars_khan
+		icon = GFX_focus_generic_monarchy_1
+		prerequisite = { focus = SIK_rally_the_frontier_faithful }
+		mutually_exclusive = { focus = SIK_islamic_republic_etr }
+		x = 14
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			set_cosmetic_tag = SIK_chagatai_khanate
+			set_party_name = {
+				ideology = neutrality
+				long_name = SIK_kumul_khanate_party_long
+				name = SIK_kumul_khanate_party
+			}
+			SIK_yol_bars = {
+				add_country_leader_role = {
+					promote_leader = yes
+					country_leader = {
+						ideology = despotism
+						desc = SIK_yol_bars_desc
+						traits = { SIK_tiger_of_kumul }
+						expire = "1965.1.1.1"
+						id = -1
+					}
+				}
+			}
+			add_ideas = SIK_chagatai_royal_banner
+		}
+	}
+
+	focus = {
+		id = SIK_restore_kumul_banner
+		icon = GFX_goal_generic_cavalry
+		prerequisite = { focus = SIK_crown_yolbars_khan }
+		x = 14
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			760 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_manpower = 45000
+			army_experience = 30
+		}
+	}
+
+	focus = {
+		id = SIK_restore_chagatai_mint
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = SIK_restore_kumul_banner }
+		x = 14
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = SIK_chagatai_treasury_idea
+			619 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_claim_the_pamir_and_fergana
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = { focus = SIK_sharia_and_jadid_synthesis focus = SIK_restore_chagatai_mint }
+		x = 12
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			if = {
+				limit = { country_exists = KHM }
+				KHM = { country_event = { id = sik_rework.10 days = 2 } }
+			}
+			732 = { add_claim_by = ROOT }
+			742 = { add_claim_by = ROOT }
+			405 = { add_claim_by = ROOT }
+			586 = { add_claim_by = ROOT }
+			create_wargoal = {
+				type = take_state_focus
+				target = SOV
+				generator = { 732 742 405 }
+			}
+			if = {
+				limit = { country_exists = XSM }
+				create_wargoal = {
+					type = annex_everything
+					target = XSM
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_march_on_samarkand_and_bukhara
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = SIK_claim_the_pamir_and_fergana }
+		x = 12
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			585 = { add_core_of = ROOT }
+			584 = { add_core_of = ROOT }
+			405 = { add_core_of = ROOT }
+			732 = { add_core_of = ROOT }
+			742 = { add_core_of = ROOT }
+			add_war_support = 0.12
+		}
+	}
+
+	# =========================================================================
+	# BRANCH 3: SHENG SHICAI — SOVIET, KMT PIVOT, OR KING OF SINKIANG (x = 17..25)
+	# =========================================================================
+
+	focus = {
+		id = SIK_consolidate_urumqi_rule
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = SIK_crossroads_of_inner_asia }
+		mutually_exclusive = { focus = SIK_awaken_east_turkestan focus = SIK_rally_the_frontier_faithful }
+		x = 20
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		available = {
+			power_balance_value = {
+				id = SIK_sinkiang_power_balance
+				value < 0.16
+			}
+		}
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			set_country_flag = SIK_sheng_path
+			set_country_flag = SIK_path_locked
+			remove_ideas = SIK_fragile_frontier_authority
+			add_power_balance_value = {
+				id = SIK_sinkiang_power_balance
+				value = -0.35
+			}
+			add_stability = 0.08
+		}
+	}
+
+	# Sub-branch 3A: Soviet Red Frontier
+	focus = {
+		id = SIK_deepen_six_great_policies
+		icon = GFX_goal_support_communism
+		prerequisite = { focus = SIK_consolidate_urumqi_rule }
+		mutually_exclusive = { focus = SIK_pivot_to_nanjing focus = SIK_king_of_the_taklamakan }
+		x = 17
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			add_ideas = SIK_red_frontier_bastion
+			SOV = {
+				add_opinion_modifier = { target = ROOT modifier = large_increase }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_xinjiangneft_expansion
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = SIK_deepen_six_great_policies }
+		x = 16
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			remove_ideas = SIK_soviet_economic_leverage
+			add_resource = { type = oil amount = 12 state = 618 }
+			add_resource = { type = oil amount = 8 state = 617 }
+			618 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_nkvd_border_directorate
+		icon = GFX_goal_generic_secret_weapon
+		prerequisite = { focus = SIK_deepen_six_great_policies }
+		x = 18
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = SIK_nkvd_border_guard_idea
+			add_stability = 0.08
+		}
+	}
+
+	focus = {
+		id = SIK_join_the_comintern
+		icon = GFX_focus_chi_mission_to_the_soviet_union
+		prerequisite = { focus = SIK_xinjiangneft_expansion }
+		prerequisite = { focus = SIK_nkvd_border_directorate }
+		x = 17
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = SIK_battle_for_sinkiang }
+				remove_ideas = SIK_battle_for_sinkiang
+			}
+			if = {
+				limit = {
+					SOV = { is_faction_leader = yes }
+					NOT = { has_war_with = SOV }
+				}
+				SOV = { add_to_faction = ROOT }
+			}
+			set_party_name = {
+				ideology = communism
+				long_name = SIK_soviet_party_long
+				name = SIK_soviet_party
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 3000
+				producer = SOV
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 150
+				producer = SOV
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_soviet_tank_brigades
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = SIK_join_the_comintern }
+		x = 17
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = SIK_soviet_tank_brigades
+				bonus = 1.0
+				uses = 2
+				category = armor
+			}
+			army_experience = 35
+		}
+	}
+
+	focus = {
+		id = SIK_red_sovereign_of_inner_asia
+		icon = GFX_goal_generic_war_with_comintern
+		prerequisite = { focus = SIK_soviet_tank_brigades }
+		x = 17
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			if = {
+				limit = { country_exists = XSM }
+				create_wargoal = { type = annex_everything target = XSM }
+			}
+			if = {
+				limit = { country_exists = TIB }
+				create_wargoal = { type = annex_everything target = TIB }
+			}
+			add_war_support = 0.12
+		}
+	}
+
+	# Sub-branch 3B: Kuomintang Pivot (Nanjing)
+	focus = {
+		id = SIK_pivot_to_nanjing
+		icon = GFX_focus_chi_cooperation_with_the_nationalists
+		prerequisite = { focus = SIK_consolidate_urumqi_rule }
+		mutually_exclusive = { focus = SIK_deepen_six_great_policies focus = SIK_king_of_the_taklamakan }
+		x = 20
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			remove_ideas = SIK_soviet_economic_leverage
+			set_politics = {
+				ruling_party = neutrality
+				elections_allowed = no
+			}
+			SIK_sheng_shicai = {
+				add_country_leader_role = {
+					promote_leader = yes
+					country_leader = {
+						ideology = despotism
+						traits = { SIK_duban }
+						expire = "1965.1.1.1"
+						id = -1
+					}
+				}
+			}
+			add_popularity = { ideology = neutrality popularity = 0.50 }
+			set_cosmetic_tag = SIK_kmt_neutrality
+			set_party_name = {
+				ideology = neutrality
+				long_name = SIK_kmt_party_long
+				name = SIK_kmt_party
+			}
+			CHI = {
+				add_opinion_modifier = { target = ROOT modifier = large_increase }
+			}
+			add_ideas = SIK_kmt_western_arsenal
+		}
+	}
+
+	focus = {
+		id = SIK_western_arsenal_of_china
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = SIK_pivot_to_nanjing }
+		x = 20
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			617 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+			if = {
+				limit = { has_idea = SIK_battle_for_sinkiang }
+				remove_ideas = SIK_battle_for_sinkiang
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_whampoa_western_branch
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = SIK_western_arsenal_of_china }
+		x = 20
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = SIK_whampoa_western_branch_idea
+			army_experience = 30
+		}
+	}
+
+	focus = {
+		id = SIK_claim_northwest_command
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = SIK_whampoa_western_branch }
+		x = 20
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			if = {
+				limit = { country_exists = XSM }
+				create_wargoal = { type = annex_everything target = XSM }
+			}
+			if = {
+				limit = { country_exists = KHM }
+				create_wargoal = { type = annex_everything target = KHM }
+			}
+			add_war_support = 0.10
+		}
+	}
+
+	# Sub-branch 3C: Independent "King of Sinkiang"
+	focus = {
+		id = SIK_king_of_the_taklamakan
+		icon = GFX_goal_generic_neutrality_focus
+		prerequisite = { focus = SIK_consolidate_urumqi_rule }
+		mutually_exclusive = { focus = SIK_deepen_six_great_policies focus = SIK_pivot_to_nanjing }
+		x = 23
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			remove_ideas = SIK_soviet_economic_leverage
+			set_politics = {
+				ruling_party = neutrality
+				elections_allowed = no
+			}
+			SIK_sheng_shicai = {
+				add_country_leader_role = {
+					promote_leader = yes
+					country_leader = {
+						ideology = despotism
+						traits = { SIK_duban }
+						expire = "1965.1.1.1"
+						id = -1
+					}
+				}
+			}
+			add_popularity = { ideology = neutrality popularity = 0.45 }
+			add_ideas = SIK_taklamakan_fortress_economy
+			set_party_name = {
+				ideology = neutrality
+				long_name = SIK_duban_party_long
+				name = SIK_duban_party
+			}
+			add_political_power = 150
+		}
+	}
+
+	focus = {
+		id = SIK_taklamakan_fortress
+		icon = GFX_goal_generic_fortify_city
+		prerequisite = { focus = SIK_king_of_the_taklamakan }
+		x = 23
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			617 = {
+				add_building_construction = { type = bunker province = 4709 level = 3 instant_build = yes }
+				add_building_construction = { type = bunker province = 12601 level = 2 instant_build = yes }
+			}
+			760 = {
+				add_building_construction = { type = bunker province = 4704 level = 3 instant_build = yes }
+			}
+			add_stability = 0.10
+		}
+	}
+
+	focus = {
+		id = SIK_secret_gold_reserves
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = SIK_taklamakan_fortress }
+		x = 23
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = SIK_altay_gold_reserves_idea
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = SIK_strike_the_weakened_giants
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = SIK_secret_gold_reserves }
+		x = 23
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = SIK_battle_for_sinkiang }
+				remove_ideas = SIK_battle_for_sinkiang
+			}
+			set_rule = { can_create_factions = yes }
+			add_war_support = 0.15
+			if = {
+				limit = { country_exists = XSM }
+				create_wargoal = { type = annex_everything target = XSM }
+			}
+			if = {
+				limit = { country_exists = TIB }
+				create_wargoal = { type = annex_everything target = TIB }
+			}
+		}
+	}
+
+	# =========================================================================
+	# SILK ROAD INDUSTRIAL & RESOURCE BRANCH (x = 27..31)
+	# =========================================================================
+
+	focus = {
+		id = SIK_silk_road_reconstruction
+		icon = GFX_goal_generic_construction
+		x = 29
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = SIK_silk_road_reconstruction
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
+			617 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_urumqi_industrial_core
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = SIK_silk_road_reconstruction }
+		x = 27
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			617 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_karamay_dushanzi_oil
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = SIK_silk_road_reconstruction }
+		x = 29
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_resource = { type = oil amount = 14 state = 618 }
+			618 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_altay_mineral_syndicate
+		icon = GFX_goal_generic_construction2
+		prerequisite = { focus = SIK_silk_road_reconstruction }
+		x = 31
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_resource = { type = steel amount = 10 state = 618 }
+			add_resource = { type = tungsten amount = 8 state = 618 }
+			add_resource = { type = chromium amount = 8 state = 619 }
+			618 = { add_dynamic_modifier = { modifier = SIK_state_altay_mines } }
+		}
+	}
+
+	focus = {
+		id = SIK_tarim_irrigation_network
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = SIK_urumqi_industrial_core }
+		x = 27
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			619 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			760 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_trans_xinjiang_railway
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = SIK_urumqi_industrial_core }
+		prerequisite = { focus = SIK_karamay_dushanzi_oil }
+		prerequisite = { focus = SIK_altay_mineral_syndicate }
+		x = 29
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			build_railway = {
+				level = 2
+				build_only_on_allied = yes
+				path = { 4704 4709 4682 2015 }
+			}
+			617 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			619 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			760 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = SIK_kashgar_arms_complex
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = SIK_altay_mineral_syndicate }
+		x = 31
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			619 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_heart_of_inner_asia_economy
+		icon = GFX_focus_research
+		prerequisite = { focus = SIK_tarim_irrigation_network }
+		prerequisite = { focus = SIK_trans_xinjiang_railway }
+		prerequisite = { focus = SIK_kashgar_arms_complex }
+		x = 29
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			add_ideas = SIK_silk_road_industrial_boom
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = SIK_uranium_and_rocketry_research
+		icon = GFX_focus_wonderweapons
+		prerequisite = { focus = SIK_heart_of_inner_asia_economy }
+		x = 29
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = SIK_uranium_and_rocketry_research
+				bonus = 1.0
+				uses = 2
+				category = rocketry
+			}
+			add_tech_bonus = {
+				name = SIK_uranium_and_rocketry_research
+				bonus = 1.0
+				uses = 1
+				category = nuclear
+			}
+		}
+	}
+
+	# =========================================================================
+	# FRONTIER MILITARY BRANCH (x = 34..38)
+	# =========================================================================
+
+	focus = {
+		id = SIK_reform_the_juntuan
+		icon = GFX_goal_generic_axis_build_infantry
+		x = 36
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			army_experience = 35
+			add_doctrine_cost_reduction = {
+				name = SIK_reform_the_juntuan
+				cost_reduction = 0.5
+				uses = 2
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_steppe_mobility_path
+		icon = GFX_goal_generic_cavalry
+		prerequisite = { focus = SIK_reform_the_juntuan }
+		mutually_exclusive = { focus = SIK_modern_combined_arms_path }
+		x = 34
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = SIK_steppe_mobility_doctrine
+			add_tech_bonus = {
+				name = SIK_steppe_mobility_path
+				bonus = 1.0
+				uses = 2
+				category = motorized_equipment
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_modern_combined_arms_path
+		icon = GFX_goal_generic_army_artillery2
+		prerequisite = { focus = SIK_reform_the_juntuan }
+		mutually_exclusive = { focus = SIK_steppe_mobility_path }
+		x = 38
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = SIK_modern_frontier_corps
+			add_tech_bonus = {
+				name = SIK_modern_combined_arms_path
+				bonus = 1.0
+				uses = 2
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_desert_logistics_corps
+		icon = GFX_goal_generic_army_motorized
+		prerequisite = { focus = SIK_steppe_mobility_path }
+		x = 34
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = SIK_desert_logistics_idea
+			add_tech_bonus = {
+				name = SIK_desert_logistics_corps
+				bonus = 1.0
+				uses = 2
+				category = logistics_tech
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_urumqi_air_academy
+		icon = GFX_goal_generic_air_fighter
+		prerequisite = { focus = SIK_steppe_mobility_path focus = SIK_modern_combined_arms_path }
+		x = 36
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			air_experience = 35
+			617 = {
+				add_building_construction = { type = air_base level = 2 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = SIK_urumqi_air_academy
+				bonus = 1.0
+				uses = 2
+				category = air_equipment
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_tengri_mountain_corps
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = SIK_urumqi_air_academy }
+		x = 36
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = SIK_tengri_mountain_corps
+				bonus = 1.0
+				uses = 2
+				category = mountaineers_tech
+			}
+			add_manpower = 25000
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = SIK_mechanized_steppe_corps
+		icon = GFX_goal_generic_army_motorized
+		prerequisite = { focus = SIK_desert_logistics_corps }
+		x = 34
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = SIK_mechanized_steppe_corps
+				bonus = 1.0
+				uses = 2
+				category = cat_mechanized_equipment
+			}
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 300 }
+		}
+	}
+
+	focus = {
+		id = SIK_heavy_artillery_regiments
+		icon = GFX_goal_generic_army_artillery
+		prerequisite = { focus = SIK_modern_combined_arms_path }
+		x = 38
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = SIK_heavy_artillery_regiments
+				bonus = 1.0
+				uses = 2
+				category = artillery
+			}
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 200 }
+		}
+	}
+
+	focus = {
+		id = SIK_armored_spearhead_doctrine
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = SIK_heavy_artillery_regiments }
+		x = 38
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = SIK_armored_spearhead_doctrine
+				bonus = 1.0
+				uses = 2
+				category = armor
+			}
+			army_experience = 30
+		}
+	}
+
+	focus = {
+		id = SIK_tianshan_bomber_wing
+		icon = GFX_goal_generic_air_bomber
+		prerequisite = { focus = SIK_tengri_mountain_corps focus = SIK_mechanized_steppe_corps }
+		x = 35
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = SIK_tianshan_bomber_wing
+				bonus = 1.0
+				uses = 2
+				category = tactical_bomber
+			}
+			air_experience = 30
+		}
+	}
+
+	focus = {
+		id = SIK_air_supremacy_over_steppe
+		icon = GFX_goal_generic_air_doctrine
+		prerequisite = { focus = SIK_tengri_mountain_corps focus = SIK_armored_spearhead_doctrine }
+		x = 37
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = SIK_air_supremacy_over_steppe
+				cost_reduction = 0.5
+				uses = 2
+				category = air_doctrine
+			}
+			air_experience = 35
+		}
+	}
+
+	focus = {
+		id = SIK_frontier_intelligence_service
+		icon = GFX_goal_generic_radar
+		prerequisite = { focus = SIK_tianshan_bomber_wing focus = SIK_air_supremacy_over_steppe }
+		x = 36
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			add_political_power = 100
+			add_tech_bonus = {
+				name = SIK_frontier_intelligence_service
+				bonus = 1.0
+				uses = 2
+				category = electronics
+			}
+		}
+	}
+
+	# Additional Economy Extensions
+	focus = {
+		id = SIK_urumqi_steel_mills
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = SIK_tarim_irrigation_network }
+		x = 27
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_resource = { type = steel amount = 16 state = 617 }
+			617 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_karamay_synthetic_complex
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = SIK_kashgar_arms_complex }
+		x = 31
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			618 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = SIK_karamay_synthetic_complex
+				bonus = 1.0
+				uses = 2
+				category = synth_resources
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_industrial_giant_of_asia
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = SIK_uranium_and_rocketry_research }
+		x = 29
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			617 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_stability = 0.08
+		}
+	}
+
+	# Additional Political Closers
+	focus = {
+		id = SIK_purge_soviet_influence
+		icon = GFX_goal_anti_comintern_pact
+		prerequisite = { focus = SIK_march_on_samarkand_and_bukhara }
+		x = 12
+		y = 7
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_stability = 0.10
+			add_war_support = 0.10
+			add_political_power = 120
+		}
+	}
+
+	focus = {
+		id = SIK_sino_sinkiang_border_treaty
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = SIK_claim_northwest_command }
+		x = 20
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			add_political_power = 120
+			add_stability = 0.10
+			760 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_inner_asian_rail_hegemony
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = SIK_strike_the_weakened_giants }
+		x = 23
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			617 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			618 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			619 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			add_political_power = 100
+		}
+	}
+
+	# =========================================================================
+	# GREATER TURKESTAN & TURAN RECONSTRUCTION BRANCH (x = 41..45)
+	# =========================================================================
+
+	focus = {
+		id = SIK_turkestan_integration_bureau
+		icon = GFX_goal_generic_national_unity
+		x = 43
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		available = {
+			OR = {
+				has_country_flag = SIK_formed_greater_turkestan
+				controls_state = 586
+				controls_state = 405
+			}
+		}
+
+		ai_will_do = { factor = 20 }
+
+		completion_reward = {
+			add_political_power = 150
+			add_stability = 0.10
+		}
+	}
+
+	focus = {
+		id = SIK_rebuild_tashkent_and_samarkand
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = SIK_turkestan_integration_bureau }
+		x = 41
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		available = {
+			controls_state = 405
+		}
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			405 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_alma_ata_steppe_rail
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = SIK_turkestan_integration_bureau }
+		x = 43
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		available = {
+			controls_state = 586
+		}
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			586 = {
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_caspian_oil_corridor
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = SIK_turkestan_integration_bureau }
+		x = 45
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		available = {
+			controls_state = 584
+		}
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			add_resource = { type = oil amount = 18 state = 584 }
+			584 = {
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_turkic_federal_army
+		icon = GFX_goal_generic_axis_build_infantry
+		prerequisite = { focus = SIK_rebuild_tashkent_and_samarkand focus = SIK_alma_ata_steppe_rail }
+		x = 42
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			add_manpower = 100000
+			army_experience = 50
+			add_war_support = 0.10
+		}
+	}
+
+	focus = {
+		id = SIK_university_of_samarkand
+		icon = GFX_focus_research
+		prerequisite = { focus = SIK_alma_ata_steppe_rail focus = SIK_caspian_oil_corridor }
+		x = 44
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			add_research_slot = 1
+			add_stability = 0.08
+		}
+	}
+
+	focus = {
+		id = SIK_ankara_urumqi_kurultai_focus
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = SIK_turkic_federal_army }
+		prerequisite = { focus = SIK_university_of_samarkand }
+		x = 43
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			country_event = { id = sik_rework.35 days = 1 }
+			if = {
+				limit = { country_exists = TUR NOT = { has_war_with = TUR } }
+				TUR = { country_event = { id = sik_rework.35 days = 1 } }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_heartland_of_eurasia
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = SIK_ankara_urumqi_kurultai_focus }
+		x = 43
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 20 }
+
+		completion_reward = {
+			add_political_power = 250
+			add_stability = 0.15
+			add_war_support = 0.15
+			add_manpower = 120000
+		}
+	}
+
+	# =========================================================================
+	# CASPIAN & OPEN SEAS NAVAL BRANCH (x = 41..45, y = 5..7)
+	# =========================================================================
+
+	focus = {
+		id = SIK_caspian_naval_command
+		icon = GFX_goal_generic_build_navy
+		prerequisite = { focus = SIK_heartland_of_eurasia }
+		x = 43
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		available = {
+			any_controlled_state = {
+				is_coastal = yes
+			}
+		}
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			navy_experience = 50
+			add_ideas = SIK_caspian_fleet_academy_idea
+		}
+	}
+
+	focus = {
+		id = SIK_baku_and_krasnovodsk_dockyards
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = SIK_caspian_naval_command }
+		x = 42
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes }
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = dockyard level = 4 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_turkic_submarine_doctrine
+		icon = GFX_goal_generic_navy_submarine
+		prerequisite = { focus = SIK_caspian_naval_command }
+		x = 44
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = SIK_turkic_submarine_doctrine
+				bonus = 1.0
+				uses = 2
+				category = ss_tech
+			}
+			navy_experience = 30
+		}
+	}
+
+	focus = {
+		id = SIK_open_seas_ambition
+		icon = GFX_goal_generic_navy_battleship
+		prerequisite = { focus = SIK_baku_and_krasnovodsk_dockyards }
+		prerequisite = { focus = SIK_turkic_submarine_doctrine }
+		x = 43
+		y = 7
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = SIK_open_seas_ambition
+				cost_reduction = 0.5
+				uses = 2
+				category = naval_doctrine
+			}
+			navy_experience = 50
+		}
+	}
+
+	# =========================================================================
+	# GLOBAL EURASIAN DIPLOMACY BRANCH (x = 47..53, y = 0..5)
+	# =========================================================================
+
+	focus = {
+		id = SIK_eurasian_foreign_ministry
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 50
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		available = {
+			has_country_flag = SIK_path_locked
+		}
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			add_political_power = 120
+		}
+	}
+
+	# Berlin / Axis Alignment
+	focus = {
+		id = SIK_contact_berlin
+		icon = GFX_goal_generic_dangerous_deal
+		prerequisite = { focus = SIK_eurasian_foreign_ministry }
+		mutually_exclusive = { focus = SIK_atlantic_turkic_accord focus = SIK_third_pole_of_eurasia }
+		x = 48
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		available = {
+			country_exists = GER
+			NOT = { has_war_with = GER }
+		}
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			GER = { add_opinion_modifier = { target = ROOT modifier = large_increase } }
+			country_event = { id = sik_rework.44 days = 2 }
+		}
+	}
+
+	focus = {
+		id = SIK_german_armored_advisors
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = SIK_contact_berlin }
+		x = 48
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			add_ideas = SIK_german_armored_mission_idea
+			add_tech_bonus = {
+				name = SIK_german_armored_advisors
+				bonus = 1.0
+				uses = 2
+				category = armor
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_joint_anti_soviet_crusade
+		icon = GFX_goal_anti_comintern_pact
+		prerequisite = { focus = SIK_german_armored_advisors }
+		x = 48
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			add_war_support = 0.10
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 2500
+				producer = GER
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 120
+				producer = GER
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_berlin_urumqi_rail_pact
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = SIK_joint_anti_soviet_crusade }
+		x = 48
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			617 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_political_power = 100
+		}
+	}
+
+	# Allies / Western Democracies Alignment
+	focus = {
+		id = SIK_atlantic_turkic_accord
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = SIK_eurasian_foreign_ministry }
+		mutually_exclusive = { focus = SIK_contact_berlin focus = SIK_third_pole_of_eurasia }
+		x = 50
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		available = {
+			NOT = { has_war_with = ENG }
+			NOT = { has_war_with = USA }
+		}
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			ENG = { add_opinion_modifier = { target = ROOT modifier = large_increase } }
+			USA = { add_opinion_modifier = { target = ROOT modifier = large_increase } }
+			country_event = { id = sik_rework.45 days = 2 }
+		}
+	}
+
+	focus = {
+		id = SIK_lend_lease_through_india
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = SIK_atlantic_turkic_accord }
+		x = 50
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = SIK_allied_himalayan_lend_lease_idea
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 2500
+				producer = USA
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment
+				amount = 300
+				producer = USA
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_free_nations_of_asia
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = SIK_lend_lease_through_india }
+		x = 50
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			add_stability = 0.12
+			add_political_power = 120
+			add_tech_bonus = {
+				name = SIK_free_nations_of_asia
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_trans_himalayan_airbridge
+		icon = GFX_goal_generic_air_fighter
+		prerequisite = { focus = SIK_free_nations_of_asia }
+		x = 50
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			619 = {
+				add_building_construction = { type = air_base level = 3 instant_build = yes }
+			}
+			air_experience = 40
+		}
+	}
+
+	# Independent Eurasian Third Pole
+	focus = {
+		id = SIK_third_pole_of_eurasia
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = SIK_eurasian_foreign_ministry }
+		mutually_exclusive = { focus = SIK_contact_berlin focus = SIK_atlantic_turkic_accord }
+		x = 52
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			add_ideas = SIK_eurasian_third_pole_idea
+			set_rule = { can_create_factions = yes }
+		}
+	}
+
+	focus = {
+		id = SIK_liberate_mongolia_and_tuva
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = { focus = SIK_third_pole_of_eurasia }
+		x = 52
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			if = {
+				limit = { country_exists = MON NOT = { is_in_faction_with = MON } }
+				MON = { country_event = { id = sik_rework.46 days = 2 } }
+			}
+			if = {
+				limit = { country_exists = TAN NOT = { is_in_faction_with = TAN } }
+				create_wargoal = { type = annex_everything target = TAN }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_bosphorus_to_altay_axis
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = SIK_liberate_mongolia_and_tuva }
+		x = 52
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_war_support = 0.12
+			add_political_power = 120
+			army_experience = 40
+		}
+	}
+
+	focus = {
+		id = SIK_eurasian_century
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = SIK_bosphorus_to_altay_axis }
+		x = 52
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			add_manpower = 100000
+			add_stability = 0.10
+			add_war_support = 0.10
+		}
+	}
+
+	# Diplomacy Capstone: Turan Constitution & Capital Selection
+	focus = {
+		id = SIK_turan_capital_proclamation
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = SIK_berlin_urumqi_rail_pact focus = SIK_trans_himalayan_airbridge focus = SIK_eurasian_century }
+		x = 50
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 20 }
+
+		completion_reward = {
+			country_event = { id = sik_rework.47 days = 1 }
+		}
+	}
+
+	# =========================================================================
+	# ADDITIONAL REGIONAL, ECONOMIC & HISTORICAL DEPTH FOCUSES
+	# =========================================================================
+
+	focus = {
+		id = SIK_national_bank_of_turkestan
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = SIK_urumqi_steel_mills }
+		x = 27
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			add_ideas = SIK_national_bank_of_turkestan_idea
+		}
+	}
+
+	focus = {
+		id = SIK_tarim_hydroelectric_dams
+		icon = GFX_goal_generic_construction
+		prerequisite = { focus = SIK_karamay_synthetic_complex }
+		x = 31
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			617 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			619 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_altay_jet_propulsion
+		icon = GFX_focus_rocketry
+		prerequisite = { focus = SIK_industrial_giant_of_asia }
+		x = 29
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = SIK_altay_jet_propulsion
+				bonus = 1.0
+				uses = 2
+				category = jet_technology
+			}
+			air_experience = 50
+		}
+	}
+
+	focus = {
+		id = SIK_mahmut_muhiti_kashgar_corps
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = SIK_constitutional_assembly }
+		x = 0
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			country_event = { id = sik_rework.40 days = 1 }
+		}
+	}
+
+	focus = {
+		id = SIK_kumul_tarim_accord_focus
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = SIK_osman_batur_supreme_marshal }
+		x = 8
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			country_event = { id = sik_rework.41 days = 1 }
+		}
+	}
+
+	focus = {
+		id = SIK_samarkand_renaissance_focus
+		icon = GFX_focus_research
+		prerequisite = { focus = SIK_liberate_idel_ural_and_siberia focus = SIK_eternal_turan_empire }
+		x = 5
+		y = 9
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+
+		available = {
+			controls_state = 405
+		}
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			405 = { add_dynamic_modifier = { modifier = SIK_state_samarkand_renaissance } }
+			country_event = { id = sik_rework.43 days = 1 }
+		}
+	}
+
+	focus = {
+		id = SIK_kashgar_ulama_academy
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = SIK_call_the_ghazis }
+		x = 10
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			add_stability = 0.10
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = SIK_shield_of_central_asia
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = SIK_purge_soviet_influence }
+		x = 12
+		y = 8
+		cost = 10
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			add_manpower = 80000
+			add_war_support = 0.12
+			army_experience = 40
+		}
+	}
+
+	focus = {
+		id = SIK_join_chinese_united_front
+		icon = GFX_focus_chi_united_front
+		prerequisite = { focus = SIK_sino_sinkiang_border_treaty }
+		x = 20
+		y = 7
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		available = {
+			country_exists = CHI
+			NOT = { has_war_with = CHI }
+		}
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			if = {
+				limit = { CHI = { is_faction_leader = yes } }
+				CHI = { add_to_faction = ROOT }
+			}
+			add_war_support = 0.10
+		}
+	}
+
+	focus = {
+		id = SIK_play_the_great_powers
+		icon = GFX_goal_generic_intelligence_exchange
+		prerequisite = { focus = SIK_king_of_the_taklamakan }
+		x = 25
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_political_power = 150
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }
+		}
+	}
+
+	focus = {
+		id = SIK_lord_of_the_roof_of_the_world
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = SIK_play_the_great_powers }
+		x = 25
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			if = {
+				limit = { country_exists = TIB }
+				create_wargoal = { type = annex_everything target = TIB }
+			}
+			add_manpower = 40000
+			add_war_support = 0.10
+		}
+	}
+
+	# =========================================================================
+	# CULTURAL, SCIENTIFIC & SOCIAL RENAISSANCE BRANCH (x = 55..59, y = 0..5)
+	# =========================================================================
+
+	focus = {
+		id = SIK_cultural_renaissance_trunk
+		icon = GFX_goal_generic_propaganda
+		x = 57
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			add_stability = 0.08
+			add_political_power = 80
+		}
+	}
+
+	# Left: Modernist / Jadidist Social Reform
+	focus = {
+		id = SIK_emancipate_turkic_women
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = SIK_cultural_renaissance_trunk }
+		mutually_exclusive = { focus = SIK_revive_oral_epics_and_dastans }
+		x = 55
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = SIK_turkic_women_corps_idea
+		}
+	}
+
+	focus = {
+		id = SIK_public_literacy_campaign
+		icon = GFX_focus_research
+		prerequisite = { focus = SIK_emancipate_turkic_women }
+		x = 55
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_stability = 0.06
+			add_tech_bonus = {
+				name = SIK_public_literacy_campaign
+				bonus = 1.0
+				uses = 2
+				category = electronics
+			}
+		}
+	}
+
+	focus = {
+		id = SIK_urumqi_polytechnic_institute
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = SIK_public_literacy_campaign }
+		x = 55
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = SIK_urumqi_polytechnic_institute
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = SIK_modern_healthcare_oases
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = SIK_urumqi_polytechnic_institute }
+		x = 55
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_manpower = 65000
+			add_stability = 0.08
+		}
+	}
+
+	# Center: Shared Media & Trade Modernization
+	focus = {
+		id = SIK_kashgar_printing_press
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = SIK_emancipate_turkic_women focus = SIK_revive_oral_epics_and_dastans }
+		x = 57
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			country_event = { id = sik_rework.60 days = 1 }
+		}
+	}
+
+	focus = {
+		id = SIK_turkestan_broadcasting_network
+		icon = GFX_goal_generic_radar
+		prerequisite = { focus = SIK_kashgar_printing_press }
+		x = 57
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			country_event = { id = sik_rework.66 days = 1 }
+		}
+	}
+
+	focus = {
+		id = SIK_silk_road_customs_union
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = SIK_turkestan_broadcasting_network }
+		x = 57
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			add_ideas = SIK_silk_road_customs_union_idea
+			country_event = { id = sik_rework.63 days = 1 }
+		}
+	}
+
+	focus = {
+		id = SIK_academy_of_turkic_sciences
+		icon = GFX_focus_research
+		prerequisite = { focus = SIK_silk_road_customs_union }
+		x = 57
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			add_research_slot = 1
+			add_political_power = 80
+		}
+	}
+
+	# Right: Traditional Steppe & Gokturk Heritage
+	focus = {
+		id = SIK_revive_oral_epics_and_dastans
+		icon = GFX_goal_generic_cavalry
+		prerequisite = { focus = SIK_cultural_renaissance_trunk }
+		mutually_exclusive = { focus = SIK_emancipate_turkic_women }
+		x = 59
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = SIK_gokturk_heritage_idea
+		}
+	}
+
+	focus = {
+		id = SIK_tribal_council_representation
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = SIK_revive_oral_epics_and_dastans }
+		x = 59
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_stability = 0.10
+			add_manpower = 40000
+		}
+	}
+
+	focus = {
+		id = SIK_nomadic_pastoral_cooperatives
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = SIK_tribal_council_representation }
+		x = 59
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			618 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			add_political_power = 60
+		}
+	}
+
+	focus = {
+		id = SIK_heritage_of_the_gokturks
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = SIK_nomadic_pastoral_cooperatives }
+		x = 59
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			country_event = { id = sik_rework.61 days = 1 }
+		}
+	}
+
+	focus = {
+		id = SIK_beacon_of_inner_asia
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = SIK_modern_healthcare_oases focus = SIK_heritage_of_the_gokturks }
+		prerequisite = { focus = SIK_academy_of_turkic_sciences }
+		x = 57
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			add_stability = 0.15
+			add_war_support = 0.10
+			add_political_power = 150
+		}
+	}
+
+	# =========================================================================
+	# SPECIAL FORCES, FORTIFICATIONS, NUCLEAR & SPACE EXTENSIONS
+	# =========================================================================
+
+	focus = {
+		id = SIK_altay_wolf_commandos
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = SIK_mechanized_steppe_corps }
+		x = 33
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			add_ideas = SIK_altay_wolf_commandos_idea
+			army_experience = 35
+		}
+	}
+
+	focus = {
+		id = SIK_paratrooper_steppe_corps
+		icon = GFX_focus_generic_paratrooper
+		prerequisite = { focus = SIK_armored_spearhead_doctrine }
+		x = 39
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = SIK_paratrooper_steppe_corps
+				bonus = 1.0
+				uses = 2
+				category = para_tech
+			}
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = SIK_great_steppe_fortification_line
+		icon = GFX_goal_generic_fortify_city
+		prerequisite = { focus = SIK_altay_wolf_commandos }
+		x = 33
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = SIK_great_steppe_fortress_idea
+			country_event = { id = sik_rework.65 days = 1 }
+		}
+	}
+
+	focus = {
+		id = SIK_tianshan_radar_network
+		icon = GFX_goal_generic_radar
+		prerequisite = { focus = SIK_paratrooper_steppe_corps }
+		x = 39
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = SIK_tianshan_radar_network
+				bonus = 1.0
+				uses = 2
+				category = radar_tech
+			}
+			air_experience = 30
+		}
+	}
+
+	focus = {
+		id = SIK_modern_general_staff
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = SIK_great_steppe_fortification_line focus = SIK_tianshan_radar_network }
+		prerequisite = { focus = SIK_frontier_intelligence_service }
+		x = 36
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			add_ideas = SIK_turkestan_general_staff_idea
+			army_experience = 60
+		}
+	}
+
+	focus = {
+		id = SIK_taklamakan_nuclear_site
+		icon = GFX_focus_wonderweapons
+		prerequisite = { focus = SIK_national_bank_of_turkestan }
+		x = 27
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = SIK_taklamakan_nuclear_site
+				bonus = 1.0
+				uses = 2
+				category = nuclear
+			}
+			country_event = { id = sik_rework.62 days = 1 }
+		}
+	}
+
+	focus = {
+		id = SIK_altay_rocket_test_range
+		icon = GFX_focus_rocketry
+		prerequisite = { focus = SIK_tarim_hydroelectric_dams }
+		x = 31
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = SIK_altay_rocket_test_range
+				bonus = 1.0
+				uses = 2
+				category = rocketry
+			}
+			air_experience = 30
+		}
+	}
+
+	focus = {
+		id = SIK_turan_space_horizon
+		icon = GFX_focus_research
+		prerequisite = { focus = SIK_taklamakan_nuclear_site }
+		prerequisite = { focus = SIK_altay_jet_propulsion }
+		prerequisite = { focus = SIK_altay_rocket_test_range }
+		x = 29
+		y = 7
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			add_ideas = SIK_turan_space_program_idea
+			add_political_power = 150
+		}
+	}
+
+	# Deep Pan-Turkic Expansion Closers
+	focus = {
+		id = SIK_liberate_crimea_and_volga
+		icon = GFX_goal_generic_territory_or_war
+		prerequisite = { focus = SIK_liberate_idel_ural_and_siberia }
+		x = 3
+		y = 9
+		cost = 10
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			137 = { add_core_of = ROOT } # Crimea
+			234 = { add_claim_by = ROOT } # Krasnodar
+			236 = { add_claim_by = ROOT } # Astrakhan
+			country_event = { id = sik_rework.64 days = 1 }
+		}
+	}
+
+	focus = {
+		id = SIK_grand_turkic_olympiad
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = SIK_eternal_turan_empire }
+		x = 7
+		y = 9
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_stability = 0.12
+			add_political_power = 150
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = SIK_siberian_turkic_autonomous_republics
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = SIK_liberate_crimea_and_volga }
+		prerequisite = { focus = SIK_samarkand_renaissance_focus }
+		prerequisite = { focus = SIK_grand_turkic_olympiad }
+		x = 5
+		y = 10
+		cost = 10
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 566
+						state = 567
+						state = 569
+						state = 570
+						state = 571
+						state = 575
+						state = 576
+					}
+				}
+				add_core_of = ROOT
+			}
+			add_manpower = 100000
+		}
+	}
+}

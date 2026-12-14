@@ -1,0 +1,45 @@
+SIK_ai_behavior = {
+	name = "SIK_AI_BEHAVIOR"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "RULE_OPTION_DEFAULT_AI_DESC"
+	}
+	option = {
+		name = SIK_TURKIC_DEMOCRATIC
+		text = "RULE_OPTION_SIK_TURKIC_DEMOCRATIC"
+		desc = "RULE_OPTION_SIK_TURKIC_DEMOCRATIC_DESC"
+	}
+	option = {
+		name = SIK_TURKIC_TURAN
+		text = "RULE_OPTION_SIK_TURKIC_TURAN"
+		desc = "RULE_OPTION_SIK_TURKIC_TURAN_DESC"
+	}
+	option = {
+		name = SIK_ISLAMIC_ETR
+		text = "RULE_OPTION_SIK_ISLAMIC_ETR"
+		desc = "RULE_OPTION_SIK_ISLAMIC_ETR_DESC"
+	}
+	option = {
+		name = SIK_CHAGATAI_KHANATE
+		text = "RULE_OPTION_SIK_CHAGATAI_KHANATE"
+		desc = "RULE_OPTION_SIK_CHAGATAI_KHANATE_DESC"
+	}
+	option = {
+		name = SIK_SOVIET_SHENG
+		text = "RULE_OPTION_SIK_SOVIET_SHENG"
+		desc = "RULE_OPTION_SIK_SOVIET_SHENG_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = SIK_KMT_SHENG
+		text = "RULE_OPTION_SIK_KMT_SHENG"
+		desc = "RULE_OPTION_SIK_KMT_SHENG_DESC"
+	}
+	option = {
+		name = SIK_TAKLA_KING
+		text = "RULE_OPTION_SIK_TAKLA_KING"
+		desc = "RULE_OPTION_SIK_TAKLA_KING_DESC"
+	}
+}

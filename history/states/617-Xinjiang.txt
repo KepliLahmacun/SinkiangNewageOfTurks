@@ -1,0 +1,43 @@
+state = {
+	id = 617
+	name = "STATE_617" # Xinjiang / Urumqi
+	manpower = 1240500
+	state_category = town
+
+	resources = {
+		oil = 4
+		steel = 4
+	}
+
+	history = {
+		owner = SIK
+		add_core_of = SIK
+		add_core_of = CHI
+		add_core_of = PRC
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 3
+			arms_factory = 1
+			air_base = 1
+		}
+
+		victory_points = {
+			4709 10 # Urumqi
+		}
+		victory_points = {
+			10545 2 # Hejing / Korla
+		}
+		victory_points = {
+			4682 3 # Aksu
+		}
+		victory_points = {
+			12601 4 # Yining / Ghulja
+		}
+	}
+
+	provinces = {
+		1703 4682 4709 4770 7702 7792 7850 10545 10614 12526 12601 12656
+	}
+	buildings_max_level_factor = 1.000
+	local_supplies = 6.0
+}

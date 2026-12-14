@@ -1,0 +1,252 @@
+characters = {
+	SIK_mehmet_emin_bugra = {
+		name = SIK_mehmet_emin_bugra
+		portraits = {
+			civilian = {
+				large = GFX_portrait_SIK_mehmet_emin_bugra
+				small = "GFX_idea_generic_political_advisor_asia_2"
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			desc = SIK_mehmet_emin_bugra_desc
+			traits = { SIK_panturkic_visionary }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SIK_mehmet_emin_bugra
+			allowed = {
+				original_tag = SIK
+			}
+			available = {
+				NOT = { has_government = communism }
+			}
+			traits = { SIK_panturkic_visionary }
+			cost = 150
+		}
+	}
+
+	SIK_osman_batur = {
+		name = SIK_osman_batur
+		portraits = {
+			civilian = {
+				large = GFX_portrait_SIK_osman_batur
+			}
+			army = {
+				large = GFX_portrait_SIK_osman_batur
+				small = "GFX_idea_generic_army_asia_4"
+			}
+		}
+		field_marshal = {
+			traits = { cavalry_officer desert_fox trait_mountaineer inspirational_leader }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 4
+		}
+	}
+
+	SIK_hoca_niyaz_haci = {
+		name = SIK_hoca_niyaz_haci
+		portraits = {
+			civilian = {
+				large = GFX_portrait_SIK_hoca_niyaz_haci
+			}
+			army = {
+				large = GFX_portrait_SIK_hoca_niyaz_haci
+				small = "GFX_idea_generic_army_asia_3"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			desc = SIK_hoca_niyaz_haci_desc
+			traits = { SIK_kumul_revolutionary }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+		corps_commander = {
+			traits = { cavalry_leader desert_fox }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+
+	SIK_sabit_damolla = {
+		name = SIK_sabit_damolla
+		portraits = {
+			civilian = {
+				large = GFX_portrait_SIK_sabit_damolla
+				small = "GFX_idea_generic_political_advisor_asia_3"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SIK_sabit_damolla
+			allowed = {
+				original_tag = SIK
+			}
+			available = {
+				NOT = { has_government = communism }
+			}
+			traits = { SIK_jadidist_jurist }
+			cost = 150
+		}
+	}
+
+	SIK_alihan_tore = {
+		name = SIK_alihan_tore
+		portraits = {
+			civilian = {
+				large = GFX_portrait_SIK_alihan_tore
+				small = "GFX_idea_generic_political_advisor_asia_1"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SIK_alihan_tore
+			allowed = {
+				original_tag = SIK
+			}
+			available = {
+				NOT = { has_government = communism }
+			}
+			traits = { SIK_ili_scholar_statesman }
+			cost = 150
+		}
+	}
+
+	SIK_ahmetjan_kasimi = {
+		name = SIK_ahmetjan_kasimi
+		portraits = {
+			civilian = {
+				small = "GFX_idea_generic_political_advisor_asia_1"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SIK_ahmetjan_kasimi
+			allowed = {
+				original_tag = SIK
+			}
+			traits = { smooth_talking_charmer }
+			cost = 150
+		}
+	}
+
+	SIK_zhang_zhizhong = {
+		name = SIK_zhang_zhizhong
+		portraits = {
+			civilian = {
+				large = GFX_Portrait_Asia_Generic_land_1
+			}
+			army = {
+				large = GFX_Portrait_Asia_Generic_land_1
+				small = GFX_portrait_CHI_zhang_zhizhong_small
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer organizer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+
+	SIK_mahmut_muhiti = {
+		name = SIK_mahmut_muhiti
+		portraits = {
+			army = {
+				large = GFX_portrait_SIK_mahmut_muhiti
+				small = "GFX_idea_generic_army_asia_2"
+			}
+		}
+		corps_commander = {
+			traits = { infantry_leader desert_fox trickster }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SIK_mahmut_muhiti
+			ledger = army
+			allowed = { original_tag = SIK }
+			traits = { army_infantry_2 }
+			cost = 100
+		}
+	}
+
+	SIK_abdulkerim_abbasov = {
+		name = SIK_abdulkerim_abbasov
+		portraits = {
+			civilian = {
+				small = "GFX_idea_generic_political_advisor_asia_1"
+			}
+			army = {
+				large = GFX_portrait_SIK_abdulkerim_abbasov
+				small = "GFX_idea_generic_army_asia_1"
+			}
+		}
+		corps_commander = {
+			traits = { brilliant_strategist organizer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SIK_abdulkerim_abbasov
+			allowed = { original_tag = SIK }
+			traits = { ideological_crusader }
+			cost = 150
+		}
+	}
+
+	SIK_delilhan_sugurbayev = {
+		name = SIK_delilhan_sugurbayev
+		portraits = {
+			army = {
+				large = GFX_portrait_SIK_delilhan_sugurbayev
+				small = "GFX_idea_generic_army_asia_5"
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_leader trait_mountaineer winter_specialist }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+
+	SIK_velibeg_yadigar = {
+		name = SIK_velibeg_yadigar
+		portraits = {
+			army = {
+				large = GFX_portrait_TUR_kazim_orbay
+				small = "GFX_idea_generic_army_asia_4"
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer panzer_leader brilliant_strategist }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+}

@@ -1,0 +1,25 @@
+scripted_gui = {
+	SIK_super_event_window = {
+		context_type = player_context
+		window_name = "SIK_super_event_window"
+
+		visible = {
+			has_global_flag = SIK_super_event_active
+			has_country_flag = SIK_super_event_visible
+			NOT = { has_country_flag = SIK_super_event_closed }
+		}
+
+		effects = {
+			SIK_se_close_button_click = {
+				clr_country_flag = SIK_super_event_visible
+				set_country_flag = SIK_super_event_closed
+			}
+		}
+
+		properties = {
+			SIK_se_image = {
+				image = "[SIK_GetSuperEventImage]"
+			}
+		}
+	}
+}
